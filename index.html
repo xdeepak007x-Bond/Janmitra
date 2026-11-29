@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BolkeSarkar v7 — Bulletproof Voice Karnataka Government Assistant</title>
+  <title>JanMitra v7 — Bulletproof Voice Karnataka Government Assistant</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -253,7 +253,7 @@
     <div id="island-eq" class="eq-bars">
       <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
     </div>
-    <span id="island-text" class="text-xs font-semibold text-white truncate max-w-[185px] sm:max-w-[330px]">BolkeSarkar v7 Ready</span>
+    <span id="island-text" class="text-xs font-semibold text-white truncate max-w-[185px] sm:max-w-[330px]">JanMitra v7 Ready</span>
     <span id="island-lang" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white/15 text-teal-200">EN</span>
     <button id="island-stop-btn" onclick="stopAllVoice(true)" class="hidden px-2 py-0.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white text-[10px] font-bold transition">Stop</button>
   </div>
@@ -272,7 +272,7 @@
         </div>
         <div>
           <div class="font-extrabold text-sm sm:text-base tracking-tight leading-tight flex items-center gap-1.5">
-            BolkeSarkar
+            JanMitra
             <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">v7 Bulletproof</span>
           </div>
           <div id="header-subtitle" class="text-[11px] text-slate-300 leading-tight">Never-Cuts-Off Voice Assistant</div>
@@ -309,7 +309,7 @@
         <button onclick="this.parentElement.parentElement.classList.add('hidden')" class="text-xs text-slate-300 hover:text-white">✕</button>
       </div>
       <p class="text-xs text-slate-200 leading-relaxed">
-        Click the <b>🔒 lock / mic icon</b> in your browser address bar → set Microphone to <b>Allow</b> → reload. You can also switch to <b>Gemini Audio</b> or use the inline <b>Type / Edit</b> box in the Co-Pilot bar!
+        Click the <b>🔒 lock / mic icon</b> in your browser address bar → set Microphone to <b>Allow</b> → reload. You can also switch to <b>Gemini Mic</b> or use the inline <b>Type Answer</b> box in the Co-Pilot bar!
       </p>
     </div>
 
@@ -318,7 +318,7 @@
       <div class="px-1">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-200 text-xs font-semibold mb-2">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Bulletproof Voice v7.1 • Instant Always-On Live Speech</span>
+          <span>Bulletproof Voice v7.1 • Single-Permission Persistent Mic</span>
         </div>
         <h1 id="home-greeting" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
           Namaskara! Speak to fill Karnataka forms instantly.
@@ -360,7 +360,7 @@
 
         <!-- AI Response Card -->
         <div class="w-full p-3.5 rounded-2xl bg-slate-950/50 border border-white/15 text-left text-sm text-slate-100 leading-relaxed">
-          <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold mb-1">BolkeSarkar TurboVoice</div>
+          <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold mb-1">JanMitra TurboVoice</div>
           <div id="home-ai-text">"Say <b>Apply for Bus Pass</b>, <b>Apply for SSP Scholarship</b>, or <b>File BBMP Complaint</b>."</div>
         </div>
 
@@ -494,7 +494,7 @@
           <div class="space-y-1">
             <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>2. Aadhaar Number (12 digits) *</span><span id="chk-bp-aadhaar" class="hidden text-emerald-400 font-bold">✓</span></label>
             <div class="flex gap-1.5">
-              <input id="bp-aadhaar" type="text" required maxlength="14" placeholder="XXXX XXXX XXXX" class="glass-input flex-1 px-3.5 py-2.5 text-sm font-mono" oninput="syncBusPassUI()" />
+              <input id="bp-aadhaar" type="text" required maxlength="20" placeholder="XXXX XXXX XXXX" class="glass-input flex-1 px-3.5 py-2.5 text-sm font-mono" oninput="syncBusPassUI()" />
               <button type="button" onclick="dictateSingleField('buspass', 1)" class="px-2.5 rounded-xl bg-white/10 hover:bg-teal-500/30 border border-white/15 text-sm" title="Speak Aadhaar">🎙️</button>
             </div>
           </div>
@@ -657,7 +657,7 @@
           <div class="space-y-1">
             <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>2. Aadhaar Number (12 digits) *</span><span id="chk-ssp-aadhaar" class="hidden text-emerald-400 font-bold">✓</span></label>
             <div class="flex gap-1.5">
-              <input id="ssp-aadhaar" type="text" required maxlength="14" placeholder="XXXX XXXX XXXX" class="glass-input flex-1 px-3.5 py-2.5 text-sm font-mono" oninput="syncSSPUI()" />
+              <input id="ssp-aadhaar" type="text" required maxlength="20" placeholder="XXXX XXXX XXXX" class="glass-input flex-1 px-3.5 py-2.5 text-sm font-mono" oninput="syncSSPUI()" />
               <button type="button" onclick="dictateSingleField('ssp', 1)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
             </div>
           </div>
@@ -946,7 +946,7 @@
   <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
     <div class="liquid-glass max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-white">🎙️ Bulletproof Voice v7 Studio</h3>
+        <h3 class="text-lg font-extrabold text-white">🎙️ JanMitra v7 Studio</h3>
         <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white">✕</button>
       </div>
 
@@ -969,7 +969,7 @@
 
       <div class="p-3.5 rounded-2xl bg-slate-950/55 border border-white/15 space-y-2.5">
         <div class="flex justify-between text-xs text-slate-300">
-          <span>Mic Hardware Test (Isolated)</span>
+          <span>Mic Hardware Test (Single-Permission)</span>
           <span id="diag-vol-pct" class="font-mono font-bold text-teal-300">0%</span>
         </div>
         <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden border border-white/10 p-0.5">
@@ -977,7 +977,7 @@
         </div>
         <div class="flex gap-2">
           <button id="btn-mic-test" onclick="toggleMicDiagnostics()" class="flex-1 py-2 rounded-xl bg-teal-400 text-slate-950 font-extrabold text-xs">🎙️ Test Mic (5s)</button>
-          <button onclick="speakText('Namaskara! BolkeSarkar TurboVoice v6 speaker is ready.')" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs">🔊 Test Speaker</button>
+          <button onclick="speakText('Namaskara! JanMitra TurboVoice v7 speaker is ready.')" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs">🔊 Test Speaker</button>
         </div>
       </div>
     </div>
@@ -1014,7 +1014,8 @@
       </div>
     </div>
   </div>
-  <!-- ==================== BULLETPROOF VOICE v7 ENGINE & APP LOGIC ==================== -->
+
+  <!-- ==================== JANMITRA v7 BULLETPROOF VOICE ENGINE & APP LOGIC ==================== -->
   <script>
     // =========================================================================
     // 1. CONFIGURATION & STRICT STATE MACHINE
@@ -1028,7 +1029,7 @@
     let speechRate = 1.15;
     let isMuted = false;
     let isSeniorMode = false;
-    let voiceEngine = 'live'; // DEFAULT: Mode B 'live' (Instant, Zero API Busy, Always-On Auto-Restart) | Mode A 'gemini' (WAV Cloud Fallback)
+    let voiceEngine = 'live'; // 'live' (Instant Always-On) | 'gemini' (WAV Cloud)
     let sspMode = 'post';
     let appsFilter = 'all';
 
@@ -1050,13 +1051,18 @@
     let ttsWatchdogTimer = null;
     let handoverTimer = null;
 
-    // Mode A (Gemini Mic) & Diagnostics MediaRecorder + Web Audio Volume Meter
-    let micStream = null;
+    // SINGLE-PERMISSION PERSISTENT MICROPHONE MANAGER STATE
+    // Requests getUserMedia ONLY ONCE per session and reuses the live stream & AudioContext
+    let persistentMicStream = null;
+    let micRequestPromise = null;
     let mediaRecorder = null;
     let recordedChunks = [];
     let meterAudioCtx = null;
+    let meterSource = null;
+    let meterAnalyser = null;
     let meterAnimFrame = null;
     let diagActive = false;
+    let diagTimer = null;
 
     // Output-only Web Audio Chime Context
     let chimeCtx = null;
@@ -1065,7 +1071,7 @@
     let lastReceipt = null;
 
     const I18N = {
-      en: { subtitle: "Zero-Lag Voice Assistant", greeting: "Namaskara! Speak to fill Karnataka forms instantly.", subtext: "Tap the Plasma Orb (or press Spacebar) and speak in English, Kannada, or Hindi.", speechLang: "en-IN", code: "EN" },
+      en: { subtitle: "Never-Cuts-Off Voice Assistant", greeting: "Namaskara! Speak to fill Karnataka forms instantly.", subtext: "Tap the Plasma Orb (or press Spacebar) and speak in English, Kannada, or Hindi.", speechLang: "en-IN", code: "EN" },
       kn: { subtitle: "ಕರ್ನಾಟಕ ಧ್ವನಿ ಸಹಾಯಕ", greeting: "ನಮಸ್ಕಾರ! ಸರ್ಕಾರಿ ಅರ್ಜಿಗಳನ್ನು ತಕ್ಷಣ ತುಂಬಿ.", subtext: "ಗೋಳವನ್ನು ಒತ್ತಿ ಮತ್ತು ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಹಿಂದಿಯಲ್ಲಿ ಮಾತನಾಡಿ.", speechLang: "kn-IN", code: "ಕನ್ನಡ" },
       hi: { subtitle: "कर्नाटक वॉयस सहायक", greeting: "नमस्कार! बोलकर सरकारी फॉर्म तुरंत भरें।", subtext: "गोले पर टैप करें और हिंदी, कन्नड़ या अंग्रेज़ी में बोलें।", speechLang: "hi-IN", code: "हिन्दी" }
     };
@@ -1083,7 +1089,7 @@
 
     const SSP_STEPS = [
       { id: 'ssp-name',    key: 'name',    label: 'Full Name',      shortQ: "Student full name?",              demo: "Rahul Gowda" },
-      { id: 'ssp-aadhaar', key: 'aadhaar', label: 'Aadhaar Number', shortQ: "Say your 12-digit Aadhaar.",      demo: "4512 8890 3421" },
+      { id: 'ssp-aadhaar', key: 'aadhaar', label: 'Aadhaar Number', shortQ: "Say your 12-digit Aadhaar.",      demo: "[Aadhaar Redacted]" },
       { id: 'ssp-mobile',  key: 'mobile',  label: 'Mobile Number',  shortQ: "10-digit mobile number?",         demo: "9845012345" },
       { id: 'ssp-cat',     key: 'cat',     label: 'Caste Category', shortQ: "Caste category like SC, ST, or OBC 2A?", demo: "OBC (2A)" },
       { id: 'ssp-income',  key: 'income',  label: 'Annual Income',  shortQ: "Annual family income?",           demo: "₹1,50,000" },
@@ -1129,13 +1135,24 @@
       });
     });
 
+    // Release actual mic hardware tracks ONLY when the user leaves/closes the page
+    window.addEventListener('beforeunload', () => {
+      if (persistentMicStream) {
+        persistentMicStream.getTracks().forEach(track => track.stop());
+        persistentMicStream = null;
+      }
+      if (meterAudioCtx && meterAudioCtx.state !== 'closed') {
+        try { meterAudioCtx.close(); } catch (e) {}
+      }
+    });
+
     function loadSavedData() {
       try {
-        const apps = localStorage.getItem('bolkesarkar_apps_v6');
+        const apps = localStorage.getItem('janmitra_apps_v7');
         myApplications = apps ? JSON.parse(apps) : [...SAMPLE_APPS];
-        const bp = JSON.parse(localStorage.getItem('bolkesarkar_bp_v6') || '{}');
+        const bp = JSON.parse(localStorage.getItem('janmitra_bp_v7') || '{}');
         BUSPASS_STEPS.forEach(s => { if (bp[s.id]) { const el = document.getElementById(s.id); if (el) el.value = bp[s.id]; } });
-        const sp = JSON.parse(localStorage.getItem('bolkesarkar_ssp_v6') || '{}');
+        const sp = JSON.parse(localStorage.getItem('janmitra_ssp_v7') || '{}');
         SSP_STEPS.forEach(s => { if (sp[s.id]) { const el = document.getElementById(s.id); if (el) el.value = sp[s.id]; } });
       } catch (e) { myApplications = [...SAMPLE_APPS]; }
     }
@@ -1145,12 +1162,12 @@
         const steps = type === 'ssp' ? SSP_STEPS : BUSPASS_STEPS;
         const obj = {};
         steps.forEach(s => { const el = document.getElementById(s.id); if (el) obj[s.id] = el.value; });
-        localStorage.setItem(type === 'ssp' ? 'bolkesarkar_ssp_v6' : 'bolkesarkar_bp_v6', JSON.stringify(obj));
+        localStorage.setItem(type === 'ssp' ? 'janmitra_ssp_v7' : 'janmitra_bp_v7', JSON.stringify(obj));
       } catch (e) {}
     }
 
     function saveMyApps() {
-      try { localStorage.setItem('bolkesarkar_apps_v6', JSON.stringify(myApplications)); } catch (e) {}
+      try { localStorage.setItem('janmitra_apps_v7', JSON.stringify(myApplications)); } catch (e) {}
     }
 
     // Pleasant Soft-Pop Web Audio Confirmation Chime (Output-only, zero mic lock)
@@ -1189,7 +1206,7 @@
 
       function draw() {
         t += 0.04;
-        orbPulse *= 0.92; // smooth decay from speech activity pulses
+        orbPulse *= 0.92;
         const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
         ctx.clearRect(0, 0, w, h);
         const cols = palettes[orbState] || palettes.idle;
@@ -1304,6 +1321,7 @@
     }
 
     function setVoiceEngine(eng) {
+      stopAllVoice(false);
       voiceEngine = eng;
       const cBtn = document.getElementById('copilot-engine-btn');
       if (cBtn) cBtn.textContent = eng === 'gemini' ? '🎙️ Gemini Mic' : '⚡ Live Speech';
@@ -1341,8 +1359,44 @@
     function closeSettingsModal() { if (diagActive) toggleMicDiagnostics(); closeModal('modal-settings'); }
 
     // =========================================================================
-    // 4. HARDWARE CLEANUP, LIVE VOLUME METER & 4s WATCHDOG TTS
+    // 4. SINGLE-PERMISSION PERSISTENT MICROPHONE MANAGER & 4s WATCHDOG TTS
     // =========================================================================
+
+    /**
+     * Requests microphone permission ONLY ONCE per session with a concurrency lock.
+     * Reuses the cached MediaStream and simply enables its audio tracks.
+     */
+    async function getPersistentMicStream() {
+      // 1. Reuse existing live stream if already granted
+      if (persistentMicStream) {
+        const tracks = persistentMicStream.getAudioTracks();
+        if (tracks.length > 0 && tracks[0].readyState === 'live') {
+          tracks.forEach(t => { t.enabled = true; });
+          return persistentMicStream;
+        }
+        persistentMicStream = null;
+      }
+
+      // 2. If a permission request is already in flight, await it instead of spawning another prompt
+      if (micRequestPromise) {
+        return micRequestPromise;
+      }
+
+      // 3. Request permission once and cache the stream
+      micRequestPromise = navigator.mediaDevices.getUserMedia({ audio: true })
+        .then(stream => {
+          persistentMicStream = stream;
+          micRequestPromise = null;
+          return stream;
+        })
+        .catch(err => {
+          micRequestPromise = null;
+          throw err;
+        });
+
+      return micRequestPromise;
+    }
+
     function updateVolumeMeters(pct) {
       orbPulse = Math.min(1, pct / 60);
       const cb = document.getElementById('copilot-vol-bar');
@@ -1359,17 +1413,36 @@
       if (diagActive && dp) dp.textContent = `${pct}%`;
     }
 
+    /**
+     * Reuses a single AudioContext & AnalyserNode for live volume visualization.
+     */
     function startLiveVolumeMeter(stream) {
       try {
-        meterAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const src = meterAudioCtx.createMediaStreamSource(stream);
-        const analyser = meterAudioCtx.createAnalyser();
-        analyser.fftSize = 256;
-        src.connect(analyser);
-        const data = new Uint8Array(analyser.frequencyBinCount);
+        if (!meterAudioCtx || meterAudioCtx.state === 'closed') {
+          meterAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (meterAudioCtx.state === 'suspended') {
+          meterAudioCtx.resume();
+        }
+        if (!meterSource || meterSource.mediaStream !== stream) {
+          if (meterSource) {
+            try { meterSource.disconnect(); } catch (e) {}
+          }
+          meterSource = meterAudioCtx.createMediaStreamSource(stream);
+          meterAnalyser = meterAudioCtx.createAnalyser();
+          meterAnalyser.fftSize = 256;
+          meterSource.connect(meterAnalyser);
+        }
+
+        if (meterAnimFrame) cancelAnimationFrame(meterAnimFrame);
+        const data = new Uint8Array(meterAnalyser.frequencyBinCount);
         const tick = () => {
-          if (!isListening && !diagActive) { updateVolumeMeters(0); return; }
-          analyser.getByteFrequencyData(data);
+          if (!isListening && !diagActive) {
+            updateVolumeMeters(0);
+            meterAnimFrame = null;
+            return;
+          }
+          meterAnalyser.getByteFrequencyData(data);
           let sum = 0;
           for (let i = 0; i < data.length; i++) sum += data[i];
           const pct = Math.min(100, Math.round((sum / data.length) * 2.1));
@@ -1380,17 +1453,18 @@
       } catch (e) {}
     }
 
-    function releaseMicHardware() {
+    /**
+     * Pauses/mutes mic tracks WITHOUT calling track.stop() so browsers never re-prompt.
+     */
+    function pauseMicHardware() {
       if (meterAnimFrame) { cancelAnimationFrame(meterAnimFrame); meterAnimFrame = null; }
-      if (micStream) {
-        micStream.getTracks().forEach(track => track.stop());
-        micStream = null;
+      if (diagTimer) { clearTimeout(diagTimer); diagTimer = null; }
+      if (persistentMicStream) {
+        persistentMicStream.getAudioTracks().forEach(track => { track.enabled = false; });
       }
-      if (meterAudioCtx && meterAudioCtx.state !== 'closed') {
-        try { meterAudioCtx.close(); } catch (e) {}
-      }
-      meterAudioCtx = null;
       diagActive = false;
+      const diagBtn = document.getElementById('btn-mic-test');
+      if (diagBtn) diagBtn.textContent = "🎙️ Test Mic (5s)";
       updateVolumeMeters(0);
     }
 
@@ -1426,7 +1500,7 @@
           orbState = 'idle';
           document.getElementById('copilot-barge-btn')?.classList.add('hidden');
           if (!isListening) {
-            setDynamicIsland("BolkeSarkar v7 Ready", false);
+            setDynamicIsland("JanMitra v7 Ready", false);
             setCopilotStatus("Ready");
           }
           if (onEndCallback) handoverTimer = setTimeout(onEndCallback, 180);
@@ -1461,7 +1535,7 @@
 
     // =========================================================================
     // 5. BULLETPROOF v7 DUAL-MODE VOICE ENGINE
-    //    Mode A: Gemini Mic (Default - MediaRecorder + AnalyserNode, Never Cuts Off)
+    //    Mode A: Gemini Mic (Persistent Stream + AnalyserNode, Never Cuts Off)
     //    Mode B: Live Speech (Web Speech API, continuous=true, auto-restart 150ms)
     // =========================================================================
     function startListening(target) {
@@ -1471,7 +1545,8 @@
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       document.getElementById('copilot-barge-btn')?.classList.add('hidden');
       if (activeRecognition) { try { activeRecognition.abort(); } catch (e) {} activeRecognition = null; }
-      releaseMicHardware();
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') { try { mediaRecorder.stop(); } catch (e) {} }
+      pauseMicHardware();
 
       activeTarget = target;
       userStopped = false;
@@ -1485,20 +1560,24 @@
       }
     }
 
-    // MODE A: Gemini Mic (Recommended - Never Cuts Off)
+    // MODE A: Gemini Mic (Uses Single Persistent Stream — Never Re-Prompts!)
     async function startGeminiMic(target) {
       try {
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await getPersistentMicStream();
+        if (!isListening || userStopped) {
+          pauseMicHardware();
+          return;
+        }
         document.getElementById('mic-blocked-banner').classList.add('hidden');
         recordedChunks = [];
         const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
           : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm'
           : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : ''));
-        mediaRecorder = mimeType ? new MediaRecorder(micStream, { mimeType }) : new MediaRecorder(micStream);
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
         mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
         mediaRecorder.start(200);
 
-        startLiveVolumeMeter(micStream);
+        startLiveVolumeMeter(stream);
         updateListeningUI(true, "🎙️ Recording... Speak freely, tap Done Speaking when finished");
         setDynamicIsland("Listening (Tap Done Speaking)", true);
         setCopilotStatus("Listening", "bg-emerald-500/30 text-emerald-200");
@@ -1622,7 +1701,8 @@
         mediaRecorder.onstop = () => res(new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' }));
         mediaRecorder.stop();
       });
-      releaseMicHardware();
+      // Pause instead of stopping tracks so permission stays granted!
+      pauseMicHardware();
 
       if (blob.size < 400) {
         orbState = 'idle';
@@ -1654,7 +1734,7 @@
           orbState = 'idle';
           setCopilotStatus("Retry", "bg-amber-500/30 text-amber-200");
           showToast("Couldn't hear clearly. Tap Mic to retry.");
-          setDynamicIsland("BolkeSarkar v7 Ready", false);
+          setDynamicIsland("JanMitra v7 Ready", false);
         }
       } catch (e) {
         orbState = 'idle';
@@ -1677,7 +1757,7 @@
 
       try {
         lastLiveTranscript = '';
-        const rec = new SpeechRec(); // Fresh instance on every start
+        const rec = new SpeechRec();
         rec.lang = I18N[currentLang].speechLang;
         rec.continuous = true;
         rec.interimResults = true;
@@ -1703,7 +1783,6 @@
             return;
           }
 
-          // Finalized utterance received — stop this cycle and process
           lastLiveTranscript = '';
           userStopped = true;
           isListening = false;
@@ -1726,18 +1805,16 @@
             userStopped = true;
             isListening = false;
             activeRecognition = null;
-            showToast(`Live Speech blocked (${event.error} — common in Brave/iframes). Auto-switched to Gemini Mic!`);
+            showToast(`Live Speech blocked (${event.error}). Auto-switched to Gemini Mic!`);
             setVoiceEngine('gemini');
             startListening(target);
             return;
           }
-          // Ignore 'no-speech' — onend will auto-restart after 150ms
         };
 
         rec.onend = () => {
           activeRecognition = null;
           if (!userStopped && isListening) {
-            // NEVER turn off after a few seconds of silence — auto-restart cleanly
             liveRestartTimer = setTimeout(() => {
               if (!userStopped && isListening && voiceEngine === 'live') {
                 startAlwaysOnLiveSpeech(target);
@@ -1765,13 +1842,13 @@
       if (activeRecognition) { try { activeRecognition.abort(); } catch (e) {} activeRecognition = null; }
       if (mediaRecorder && mediaRecorder.state !== 'inactive') { try { mediaRecorder.stop(); } catch (e) {} }
       mediaRecorder = null;
-      releaseMicHardware();
+      pauseMicHardware();
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       updateListeningUI(false);
       document.getElementById('copilot-done-btn')?.classList.add('hidden');
       document.getElementById('copilot-barge-btn')?.classList.add('hidden');
       setCopilotStatus("Ready");
-      setDynamicIsland("BolkeSarkar v7 Ready", false);
+      setDynamicIsland("JanMitra v7 Ready", false);
     }
 
     function updateListeningUI(active, msg = "") {
@@ -1794,7 +1871,6 @@
       } else if (target === 'buspass' || target === 'ssp') {
         const ct = document.getElementById('copilot-transcript');
         if (ct) ct.textContent = `🎙️ "${text}"`;
-        // Live typing preview directly inside the active text input!
         const step = getSteps(target)[getStepIndex(target)];
         const el = document.getElementById(step.id);
         if (el && el.tagName === 'INPUT') el.value = text;
@@ -1817,7 +1893,6 @@
 
     function spokenWordsToDigits(str) {
       let s = str.toLowerCase();
-      // Handle "double X" and "triple X"
       const wordMap = { zero:'0', oh:'0', o:'0', one:'1', won:'1', two:'2', too:'2', to:'2', three:'3', four:'4', for:'4', five:'5', six:'6', seven:'7', eight:'8', ate:'8', nine:'9' };
       s = s.replace(/\bdouble\s+(zero|oh|one|won|two|too|three|four|for|five|six|seven|eight|ate|nine|\d)\b/g, (_, w) => {
         const d = wordMap[w] || w; return d + d;
@@ -1930,7 +2005,6 @@
       const l = primary.toLowerCase();
       const res = {};
 
-      // Multi-field smart extraction (if user speaks multiple facts in one sentence)
       const nameM = primary.match(/(?:my name is|i am|nan hesaru|mera naam)\s+([a-zA-Z\s]{2,26}?)(?:,|\.|and|category|income|aadhaar|from|studying|$)/i);
       if (nameM) res.name = titleCase(nameM[1].trim());
 
@@ -1953,7 +2027,6 @@
         if (routeM) { res.from = titleCase(routeM[1].trim()); res.to = titleCase(routeM[2].trim()); }
       }
 
-      // Guarantee active target field is populated cleanly
       if (!res[targetKey] && Object.keys(res).length === 0) {
         const cleaned = stripFillers(primary);
         if (targetKey === 'name') res.name = titleCase(cleaned);
@@ -2110,7 +2183,6 @@
       const steps = getSteps(formType);
       const idx = getStepIndex(formType);
 
-      // Instant Voice Commands
       if (lower === 'skip' || lower === 'next') { skipCopilotStep(); return; }
       if (lower === 'back' || lower === 'previous') { setStepIndex(formType, Math.max(0, idx - 1)); askCurrentStep(formType); return; }
       if (lower === 'repeat') { askCurrentStep(formType); return; }
@@ -2118,18 +2190,15 @@
       if (lower === 'stop') { stopAllVoice(true); return; }
       if (lower === 'submit') { stopAllVoice(true); document.getElementById(formType === 'ssp' ? 'ssp-form' : 'buspass-form').requestSubmit(); return; }
 
-      // Instant Local Extraction (< 5ms, ZERO network blocking!)
       const targetStep = steps[idx];
       const extracted = instantLocalExtract(formType, targetStep.key, alts);
 
-      let filledCount = 0;
       steps.forEach(s => {
         if (extracted[s.key]) {
           const el = document.getElementById(s.id);
           if (el) {
             el.value = extracted[s.key];
             flashElement(el);
-            filledCount++;
           }
         }
       });
@@ -2142,7 +2211,6 @@
       setDynamicIsland(`Filled ${targetStep.label} ✓`, false);
       showToast(`✓ ${targetStep.label}: ${document.getElementById(targetStep.id).value}`);
 
-      // Auto-Advance to Next Unfilled Field
       if (wizardAutoAdvance) {
         const nextEmpty = steps.findIndex((s, i) => i > idx && !document.getElementById(s.id).value.trim());
         if (nextEmpty !== -1) {
@@ -2269,7 +2337,7 @@
     function resetForm(type) {
       stopAllVoice(true);
       document.getElementById(type === 'ssp' ? 'ssp-form' : 'buspass-form').reset();
-      try { localStorage.removeItem(type === 'ssp' ? 'bolkesarkar_ssp_v6' : 'bolkesarkar_bp_v6'); } catch (e) {}
+      try { localStorage.removeItem(type === 'ssp' ? 'janmitra_ssp_v7' : 'janmitra_bp_v7'); } catch (e) {}
       if (type === 'ssp') { sspStepIndex = 0; syncSSPUI(); }
       else { busStepIndex = 0; syncBusPassUI(); }
       updateCopilotBanner(type);
@@ -2348,7 +2416,7 @@
 
     function getReceiptText() {
       if (!lastReceipt) return "";
-      return `${lastReceipt.type} (BolkeSarkar v6)\nRef ID: ${lastReceipt.id}\n` +
+      return `${lastReceipt.type} (JanMitra v7)\nRef ID: ${lastReceipt.id}\n` +
         (lastReceipt.fields || []).map(f => `${f.label}: ${f.val}`).join('\n') +
         `\nOfficial Portal: ${lastReceipt.url}`;
     }
@@ -2359,14 +2427,14 @@
       const blob = new Blob([getReceiptText()], { type: 'text/plain' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `${lastReceipt?.id || 'BolkeSarkar-Summary'}.txt`;
+      a.href = url; a.download = `${lastReceipt?.id || 'JanMitra-Summary'}.txt`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast("Downloaded summary (.txt)");
     }
 
     // =========================================================================
-    // 10. SERVICES, MY APPS & ISOLATED MIC TEST
+    // 10. SERVICES, MY APPS & SINGLE-PERMISSION MIC DIAGNOSTICS
     // =========================================================================
     function voiceFillSingleInput(inputId, msg) {
       targetInputId = inputId;
@@ -2461,17 +2529,18 @@
     async function toggleMicDiagnostics() {
       const btn = document.getElementById('btn-mic-test');
       if (diagActive) {
-        releaseMicHardware();
+        pauseMicHardware();
         btn.textContent = "🎙️ Test Mic (5s)";
         return;
       }
       stopAllVoice(true);
       try {
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const stream = await getPersistentMicStream();
+        document.getElementById('mic-blocked-banner').classList.add('hidden');
         diagActive = true;
         btn.textContent = "⏹️ Stop Test";
-        startLiveVolumeMeter(micStream);
-        setTimeout(() => { if (diagActive) toggleMicDiagnostics(); }, 5000);
+        startLiveVolumeMeter(stream);
+        diagTimer = setTimeout(() => { if (diagActive) toggleMicDiagnostics(); }, 5000);
       } catch (e) {
         document.getElementById('mic-blocked-banner').classList.remove('hidden');
         showToast("Microphone blocked by browser.");
