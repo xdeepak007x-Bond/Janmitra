@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BolkeSarkar v7 — Bulletproof Voice Karnataka Government Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.13);
+      --glass-border: rgba(255, 255, 255, 0.19);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      --glass-shadow: 0 18px 48px rgba(0, 0, 0, 0.44);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', 'Noto Sans Kannada', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #050814;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Senior Mode (Elderly-Friendly Large Text & High Contrast) */
+    body.senior-mode { font-size: 118%; }
+    body.senior-mode .text-\[10px\] { font-size: 0.85rem !important; }
+    body.senior-mode .text-\[11px\] { font-size: 0.92rem !important; }
+    body.senior-mode .text-xs { font-size: 0.98rem !important; line-height: 1.45rem !important; }
+    body.senior-mode .text-sm { font-size: 1.1rem !important; line-height: 1.6rem !important; }
+    body.senior-mode .liquid-glass {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.36);
+    }
+
+    /* Deep Twilight Aurora Mesh Background */
+    .aurora-bg {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden;
+      background: radial-gradient(circle at 18% 8%, #1e1b4b 0%, #050814 62%);
+    }
+    .aurora-orb {
+      position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.45;
+      animation: driftOrb 24s ease-in-out infinite alternate;
+    }
+    .aurora-1 { width: 58vw; height: 58vw; max-width: 640px; max-height: 640px; background: radial-gradient(circle, #4f46e5 0%, rgba(79,70,229,0) 70%); top: -18%; left: -12%; }
+    .aurora-2 { width: 52vw; height: 52vw; max-width: 580px; max-height: 580px; background: radial-gradient(circle, #06b6d4 0%, rgba(6,182,212,0) 70%); bottom: -16%; right: -12%; animation-delay: -7s; }
+    .aurora-3 { width: 42vw; height: 42vw; max-width: 460px; max-height: 460px; background: radial-gradient(circle, #7c3aed 0%, rgba(124,58,237,0) 70%); top: 34%; left: 54%; animation-delay: -13s; }
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -26px) scale(1.07); }
+      100% { transform: translate(-20px, 22px) scale(0.95); }
+    }
+
+    /* iOS 26 Liquid Glass Surfaces */
+    .liquid-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+      border-radius: 26px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, background 0.24s ease;
+    }
+    .liquid-glass-hover:hover {
+      border-color: rgba(255, 255, 255, 0.36);
+      background: var(--glass-bg-elevated);
+      transform: translateY(-2px);
+    }
+    .glass-pill {
+      background: rgba(10, 16, 34, 0.76);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .glass-input {
+      background: rgba(8, 13, 28, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: #ffffff;
+      border-radius: 15px;
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+      background: rgba(8, 13, 28, 0.80);
+    }
+    .glass-input option { background: #0f172a; color: #f8fafc; }
+
+    /* Dynamic Island Live Status Pill */
+    #dynamic-island {
+      position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+      z-index: 60;
+      background: rgba(5, 8, 18, 0.94);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: flex; align-items: center; gap: 9px;
+      max-width: calc(100vw - 20px);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #dynamic-island.island-expanded {
+      padding: 8px 18px;
+      border-color: rgba(45, 212, 191, 0.62);
+      box-shadow: 0 12px 42px rgba(45, 212, 191, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+    .eq-bars { display: flex; align-items: center; gap: 2.5px; height: 14px; }
+    .eq-bar { width: 3px; height: 4px; border-radius: 999px; background: #2dd4bf; transition: height 0.08s ease; }
+    .eq-active .eq-bar { animation: eqBounce 0.45s ease-in-out infinite alternate; }
+    .eq-active .eq-bar:nth-child(2) { animation-delay: 0.1s; background: #818cf8; }
+    .eq-active .eq-bar:nth-child(3) { animation-delay: 0.2s; background: #38bdf8; }
+    .eq-active .eq-bar:nth-child(4) { animation-delay: 0.3s; background: #fbbf24; }
+    @keyframes eqBounce { 0% { height: 4px; } 100% { height: 15px; } }
+
+    /* Field Emerald Glow on Instant AI Fill & Cyan Spotlight Ring on Active Field */
+    @keyframes emeraldFlash {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.95); border-color: #10b981; background: rgba(16, 185, 129, 0.30); }
+      55% { box-shadow: 0 0 26px 4px rgba(16, 185, 129, 0.45); border-color: #34d399; background: rgba(16, 185, 129, 0.14); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); border-color: rgba(52, 211, 153, 0.55); }
+    }
+    .field-filled-flash { animation: emeraldFlash 1.1s ease-out; border-color: rgba(52, 211, 153, 0.65) !important; }
+    .field-active-ring {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.38), 0 0 22px rgba(56, 189, 248, 0.28) !important;
+      background: rgba(14, 165, 233, 0.12) !important;
+    }
+
+    /* Pulsing Mic Ring in Co-Pilot */
+    @keyframes micPulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .mic-pulsing { animation: micPulseRing 1.3s infinite; }
+
+    /* Holographic Preview Cards */
+    .holo-bus-card {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.42) 0%, rgba(79, 70, 229, 0.44) 50%, rgba(126, 34, 206, 0.36) 100%);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      border-radius: 24px;
+      position: relative; overflow: hidden;
+    }
+    .holo-ssp-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.44) 0%, rgba(168, 85, 247, 0.42) 52%, rgba(6, 182, 212, 0.36) 100%);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      border-radius: 24px;
+      position: relative; overflow: hidden;
+    }
+    .holo-bus-card::before, .holo-ssp-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(115deg, transparent 18%, rgba(255,255,255,0.14) 45%, transparent 66%);
+      pointer-events: none;
+    }
+
+    /* Floating Sticky AI Co-Pilot Bar */
+    #floating-copilot {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 640px;
+      z-index: 44;
+      background: rgba(7, 11, 24, 0.94);
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.74), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      animation: pageSpring 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Floating 5-Tab iOS Glass Dock */
+    .ios-dock {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 20px); max-width: 600px;
+      background: rgba(8, 12, 26, 0.86);
+      backdrop-filter: blur(30px) saturate(195%);
+      -webkit-backdrop-filter: blur(30px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      border-radius: 30px; z-index: 45; padding: 6px;
+    }
+    .dock-btn {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 7px 2px; border-radius: 22px; color: rgba(203, 213, 225, 0.74);
+      font-size: 10.5px; font-weight: 600; transition: all 0.2s ease; cursor: pointer;
+    }
+    .dock-btn.active {
+      background: rgba(255, 255, 255, 0.16); color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+    .dock-btn.active svg { color: #2dd4bf; }
+
+    /* Page Transitions */
+    .page-section { display: none; animation: pageSpring 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .page-section.active { display: block; }
+    @keyframes pageSpring { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    /* Toast */
+    #toast-container {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      z-index: 75; width: calc(100% - 28px); max-width: 440px; pointer-events: none;
+    }
+    .toast-item {
+      background: rgba(8, 13, 28, 0.96); backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 18px;
+      padding: 10px 15px; color: #f8fafc; font-size: 13px; font-weight: 500;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.52); display: flex; align-items: center; gap: 10px;
+      animation: pageSpring 0.2s ease-out; pointer-events: auto;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #modal-receipt, #modal-receipt * { visibility: visible; color: #000 !important; background: #fff !important; box-shadow: none !important; }
+      #modal-receipt { position: absolute; inset: 0; display: block !important; padding: 20px; }
+      .no-print { display: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+  </style>
+</head>
+<body class="pb-72 pt-12">
+  <!-- Ambient Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb aurora-1"></div>
+    <div class="aurora-orb aurora-2"></div>
+    <div class="aurora-orb aurora-3"></div>
+  </div>
+
+  <!-- Dynamic Island Live Status Pill -->
+  <div id="dynamic-island" role="status" aria-live="polite">
+    <div id="island-eq" class="eq-bars">
+      <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+    </div>
+    <span id="island-text" class="text-xs font-semibold text-white truncate max-w-[185px] sm:max-w-[330px]">BolkeSarkar v7 Ready</span>
+    <span id="island-lang" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white/15 text-teal-200">EN</span>
+    <button id="island-stop-btn" onclick="stopAllVoice(true)" class="hidden px-2 py-0.5 rounded-full bg-rose-500/85 hover:bg-rose-500 text-white text-[10px] font-bold transition">Stop</button>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="flex flex-col gap-2"></div>
+
+  <!-- Compact Top Header Bar -->
+  <header class="sticky top-12 z-30 px-3 py-2">
+    <div class="max-w-3xl mx-auto glass-pill rounded-3xl px-3.5 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('home')">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-500 flex items-center justify-center shadow-lg shrink-0">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base tracking-tight leading-tight flex items-center gap-1.5">
+            BolkeSarkar
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">v7 Bulletproof</span>
+          </div>
+          <div id="header-subtitle" class="text-[11px] text-slate-300 leading-tight">Never-Cuts-Off Voice Assistant</div>
+        </div>
+      </div>
+
+      <!-- Language, Speed Preset, Senior Mode, Mute, Voice Studio -->
+      <div class="flex items-center gap-1.5 flex-wrap justify-end">
+        <div class="flex items-center bg-slate-950/60 rounded-full p-0.5 border border-white/15">
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-full text-[11px] font-semibold transition bg-white/20 text-white">EN</button>
+          <button onclick="setLanguage('kn')" id="lang-kn" class="px-2 py-1 rounded-full text-[11px] font-semibold transition text-slate-300 hover:text-white">ಕ</button>
+          <button onclick="setLanguage('hi')" id="lang-hi" class="px-2 py-1 rounded-full text-[11px] font-semibold transition text-slate-300 hover:text-white">हि</button>
+        </div>
+        <button onclick="cycleSpeedPreset()" id="btn-speed-preset" title="Cycle Voice Speed" class="px-2.5 h-8 rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-300/30 text-[11px] font-bold text-cyan-200 transition">⚡ Turbo</button>
+        <button onclick="toggleSeniorMode()" id="btn-senior" title="Senior Mode (Large Text)" class="px-2.5 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-amber-200 transition">A+</button>
+        <button onclick="toggleMute()" id="btn-mute" title="Mute / Unmute" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition">
+          <svg id="icon-sound-on" class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+          <svg id="icon-sound-off" class="w-4 h-4 text-rose-300 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" /></svg>
+        </button>
+        <button onclick="openModal('modal-settings')" title="Voice Studio & Mic Test" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition">
+          <svg class="w-4 h-4 text-cyan-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-3.5 pt-2 pb-6 space-y-5">
+
+    <!-- Mic Permission Blocked Helper -->
+    <div id="mic-blocked-banner" class="hidden liquid-glass p-4 border-amber-400/50 bg-amber-500/10 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-bold text-sm text-amber-200">🎙️ Microphone Permission Needed</span>
+        <button onclick="this.parentElement.parentElement.classList.add('hidden')" class="text-xs text-slate-300 hover:text-white">✕</button>
+      </div>
+      <p class="text-xs text-slate-200 leading-relaxed">
+        Click the <b>🔒 lock / mic icon</b> in your browser address bar → set Microphone to <b>Allow</b> → reload. You can also switch to <b>Gemini Audio</b> or use the inline <b>Type / Edit</b> box in the Co-Pilot bar!
+      </p>
+    </div>
+
+    <!-- ==================== PAGE 1: HOME (VOICE HUB) ==================== -->
+    <section id="page-home" class="page-section active space-y-5">
+      <div class="px-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-emerald-200 text-xs font-semibold mb-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Bulletproof Voice v7.1 • Instant Always-On Live Speech</span>
+        </div>
+        <h1 id="home-greeting" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          Namaskara! Speak to fill Karnataka forms instantly.
+        </h1>
+        <p id="home-subtext" class="text-sm text-slate-300 mt-1">
+          Tap the Plasma Orb (or press Spacebar), speak freely, then tap Done Speaking.
+        </p>
+      </div>
+
+      <!-- Interactive Canvas Plasma Voice Orb Card -->
+      <div class="liquid-glass p-5 sm:p-6 flex flex-col items-center text-center space-y-4">
+        <div class="relative flex items-center justify-center cursor-pointer select-none" onclick="toggleHomeVoice()" role="button" aria-label="Tap to Speak">
+          <canvas id="plasma-orb-canvas" width="180" height="180" class="w-[160px] h-[160px]"></canvas>
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <svg class="w-10 h-10 text-white drop-shadow-lg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="space-y-2 w-full">
+          <div id="home-orb-status" class="text-sm font-bold text-cyan-200">Tap Orb to Speak (Spacebar to Start / Done)</div>
+
+          <!-- Live Transcript & Volume Meter Pill -->
+          <div id="home-live-captions" class="hidden mx-auto max-w-md p-3 rounded-2xl bg-slate-950/85 border border-emerald-400/45 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-emerald-200 font-semibold truncate">🎙️ <span id="home-caption-text" class="text-white">Listening continuously...</span></span>
+              <span id="home-vol-pct" class="font-mono text-[11px] text-teal-300 shrink-0">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-white/10">
+              <div id="home-vol-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 transition-all duration-75" style="width: 0%"></div>
+            </div>
+            <div class="flex justify-center gap-2 pt-0.5">
+              <button id="home-done-btn" onclick="completeCurrentRecording()" class="px-4 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs shadow transition">✓ Done Speaking</button>
+              <button onclick="stopAllVoice(true)" class="px-3.5 py-1.5 rounded-full bg-rose-500/25 hover:bg-rose-500/40 text-rose-200 font-semibold text-xs transition">✕ Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Response Card -->
+        <div class="w-full p-3.5 rounded-2xl bg-slate-950/50 border border-white/15 text-left text-sm text-slate-100 leading-relaxed">
+          <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold mb-1">BolkeSarkar TurboVoice</div>
+          <div id="home-ai-text">"Say <b>Apply for Bus Pass</b>, <b>Apply for SSP Scholarship</b>, or <b>File BBMP Complaint</b>."</div>
+        </div>
+
+        <!-- Type as Voice Bar -->
+        <form onsubmit="handleHomeTextSubmit(event)" class="w-full flex gap-2">
+          <input id="home-text-input" type="text" placeholder="Type as Voice (e.g., Apply for SSP Scholarship)..." class="glass-input flex-1 px-4 py-2.5 text-sm" />
+          <button type="submit" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-500 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-lg transition shrink-0">Go</button>
+        </form>
+
+        <!-- Clickable Sample Voice Chips -->
+        <div class="w-full pt-1">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold text-left mb-2">Quick Voice Commands</div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="handleHomeQuery('Apply for Bus Pass')" class="px-3 py-1.5 rounded-full bg-teal-500/20 hover:bg-teal-500/30 border border-teal-300/35 text-xs text-teal-100 font-medium transition">🚌 "Apply for Bus Pass"</button>
+            <button onclick="handleHomeQuery('Apply for SSP Scholarship')" class="px-3 py-1.5 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-300/35 text-xs text-purple-100 font-medium transition">🎓 "Apply for SSP Scholarship"</button>
+            <button onclick="handleHomeQuery('File BBMP Complaint')" class="px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/35 text-xs text-amber-100 font-medium transition">🛣️ "File BBMP Complaint"</button>
+            <button onclick="handleHomeQuery('Check Pension Status')" class="px-3 py-1.5 rounded-full bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-300/35 text-xs text-indigo-100 font-medium transition">👴 "Check Pension Status"</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2x2 Liquid Glass Quick-Start Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <button onclick="navigateTo('buspass')" class="liquid-glass liquid-glass-hover p-4 text-left space-y-2 border-teal-400/30">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🚌</span>
+            <span class="px-2 py-0.5 rounded-full bg-teal-400/20 text-teal-200 text-[10px] font-bold border border-teal-300/30">SEVA SINDHU</span>
+          </div>
+          <div class="font-extrabold text-base text-white">Seva Sindhu Bus Pass AI</div>
+          <p class="text-xs text-slate-300">BMTC / KSRTC / NWKRTC / KKRTC 8-step instant voice fill + live digital card.</p>
+        </button>
+
+        <button onclick="navigateTo('ssp')" class="liquid-glass liquid-glass-hover p-4 text-left space-y-2 border-purple-400/30">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🎓</span>
+            <span class="px-2 py-0.5 rounded-full bg-purple-400/20 text-purple-200 text-[10px] font-bold border border-purple-300/30">2026–27 READY</span>
+          </div>
+          <div class="font-extrabold text-base text-white">SSP Scholarship 2026–27 AI</div>
+          <p class="text-xs text-slate-300">Post-Matric &amp; Pre-Matric 9-step voice fill with Aadhaar, RD, Income &amp; NSP OTR.</p>
+        </button>
+
+        <button onclick="navigateTo('services')" class="liquid-glass liquid-glass-hover p-4 text-left space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🏙️</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-bold border border-amber-300/30">SAHAAYA 2.0</span>
+          </div>
+          <div class="font-extrabold text-base text-white">BBMP Complaint</div>
+          <p class="text-xs text-slate-300">Speak potholes, garbage, streetlights or drainage issues to draft &amp; submit fast.</p>
+        </button>
+
+        <button onclick="navigateTo('services')" class="liquid-glass liquid-glass-hover p-4 text-left space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🏛️</span>
+            <span class="px-2 py-0.5 rounded-full bg-indigo-400/20 text-indigo-200 text-[10px] font-bold border border-indigo-300/30">DBT &amp; SCHEMES</span>
+          </div>
+          <div class="font-extrabold text-base text-white">Pension &amp; Schemes</div>
+          <p class="text-xs text-slate-300">DSSP pension lookup, Gruha Lakshmi, Gruha Jyoti, Shakti &amp; verified helplines.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: BUS PASS AI (SEVA SINDHU 2026-27) ==================== -->
+    <section id="page-buspass" class="page-section space-y-4">
+      <!-- Official Portal Banner -->
+      <div class="liquid-glass p-4 bg-gradient-to-r from-teal-500/15 via-indigo-500/15 to-cyan-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-teal-300">Seva Sindhu Karnataka 2026–27</div>
+          <h2 class="text-lg font-extrabold text-white">Bus Pass AI Assistant</h2>
+          <p class="text-[11px] font-mono text-teal-200/90 break-all">sevasindhuservices.karnataka.gov.in/buspassservices/</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a href="https://sevasindhuservices.karnataka.gov.in/buspassservices/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-2xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-extrabold text-xs shadow-lg transition">Seva Sindhu ↗</a>
+          <a href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs transition">KSRTC ↗</a>
+          <a href="https://mybmtc.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs transition">BMTC ↗</a>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="liquid-glass p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-sm text-white">TurboVoice Bus Pass Co-Pilot</div>
+            <div class="text-xs text-slate-300">Tap the Co-Pilot mic below or any field's 🎙️ button to fill in &lt;10ms.</div>
+          </div>
+          <button onclick="startWizard('buspass')" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:opacity-95 text-slate-950 font-extrabold text-xs shadow-lg transition">⚡ Start TurboVoice Fill</button>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+            <span>Bus Pass Completion</span>
+            <span id="bp-progress-pct" class="font-bold text-teal-300">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-950/70 overflow-hidden border border-white/10">
+            <div id="bp-progress-bar" class="h-full rounded-full bg-gradient-to-r from-teal-400 via-cyan-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Holographic Karnataka Digital Bus Pass Preview Card -->
+      <div class="holo-bus-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-teal-200 font-bold">Government of Karnataka • Live Digital Pass</div>
+            <div id="bp-prev-corp" class="text-base font-black text-white tracking-tight">BMTC / KSRTC BUS PASS</div>
+          </div>
+          <span id="bp-prev-type" class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold text-amber-200">Pass Category</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs pt-1">
+          <div><div class="text-[10px] text-slate-300 uppercase">Passenger Name</div><div id="bp-prev-name" class="font-bold text-sm text-white truncate">—</div></div>
+          <div><div class="text-[10px] text-slate-300 uppercase">Route (From → To)</div><div id="bp-prev-route" class="font-bold text-sm text-teal-200 truncate">—</div></div>
+          <div><div class="text-[10px] text-slate-300 uppercase">College / School &amp; Course</div><div id="bp-prev-inst" class="font-semibold text-xs text-slate-100 truncate">—</div></div>
+          <div><div class="text-[10px] text-slate-300 uppercase">Aadhaar Number</div><div id="bp-prev-aadhaar" class="font-mono font-semibold text-xs text-amber-200 truncate">—</div></div>
+        </div>
+      </div>
+
+      <!-- 8 Voice-Guided Bus Pass Fields -->
+      <form id="buspass-form" onsubmit="submitBusPassForm(event)" class="liquid-glass p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-base text-white">8-Step Bus Pass Application</h3>
+          <button type="button" onclick="resetForm('buspass')" class="text-xs text-slate-300 hover:text-white underline">Clear Draft</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>1. Full Name *</span><span id="chk-bp-name" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="bp-name" type="text" required placeholder="e.g., Rohan Kumar" class="glass-input flex-1 px-3.5 py-2.5 text-sm" oninput="syncBusPassUI()" />
+              <button type="button" onclick="dictateSingleField('buspass', 0)" class="px-2.5 rounded-xl bg-white/10 hover:bg-teal-500/30 border border-white/15 text-sm" title="Speak Full Name">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>2. Aadhaar Number (12 digits) *</span><span id="chk-bp-aadhaar" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="bp-aadhaar" type="text" required maxlength="14" placeholder="XXXX XXXX XXXX" class="glass-input flex-1 px-3.5 py-2.5 text-sm font-mono" oninput="syncBusPassUI()" />
+              <button type="button" onclick="dictateSingleField('buspass', 1)" class="px-2.5 rounded-xl bg-white/10 hover:bg-teal-500/30 border border-white/15 text-sm" title="Speak Aadhaar">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>3. College / School Name *</span><span id="chk-bp-inst" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="bp-inst" type="text" required placeholder="e.g., RV College of Engineering" class="glass-input flex-1 px-3.5 py-2.5 text-sm" oninput="syncBusPassUI()" />
+              <button type="button" onclick="dictateSingleField('buspass', 2)" class="px-2.5 rounded-xl bg-white/10 hover:bg-teal-500/30 border border-white/15 text-sm" title="Speak College/School">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>4. Course / Class *</span><span id="chk-bp-course" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="bp-course" type="text" required placeholder="e.g., B.E. CSE 3rd Year" class="glass-input flex-1 px-3.5 py-2.5 text-sm" oninput="syncBusPassUI()" />
+              <button type="button" onclick="dictateSingleField('buspass', 3)" class="px-2.5 rounded-xl bg-white/10 hover:bg-teal-500/30 border border-white/15 text-sm" title="Speak Course/Class">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>5. Bus Corporation *</span><span id="chk-bp-corp" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <select id="bp-corp" required class="glass-input flex-1 px-3 py-2.5 text-sm" onchange="syncBusPassUI()">
+                <option value="">Select Corporation</option>
+                <option value="BMTC">BMTC (Bengaluru)</option>
+                <option value="KSRTC">KSRTC (Karnataka)</option>
+                <option value="NWKRTC">NWKRTC (North West)</option>
+                <option value="KKRTC">KKRTC (Kalyana Karnataka)</option>
+              </select>
+              <button type="button" onclick="dictateSingleField('buspass', 4)" class="px-2.5 rounded-xl bg-white/10 hover:bg-teal-500/30 border border-white/15 text-sm" title="Speak Bus Corporation">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>6. From Stop *</span><span id="chk-bp-from" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="bp-from" type="text" required placeholder="e.g., Kengeri Bus Stand" class="glass-input flex-1 px-3.5 py-2.5 text-sm" oninput="syncBusPassUI()" />
+              <button type="button" onclick="dictateSingleField('buspass', 5)" class="px-2.5 rounded-xl bg-white/10 hover:bg-teal-500/30 border border-white/15 text-sm" title="Speak From Stop">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>7. To Stop *</span><span id="chk-bp-to" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="bp-to" type="text" required placeholder="e.g., Majestic Kempegowda" class="glass-input flex-1 px-3.5 py-2.5 text-sm" oninput="syncBusPassUI()" />
+              <button type="button" onclick="dictateSingleField('buspass', 6)" class="px-2.5 rounded-xl bg-white/10 hover:bg-teal-500/30 border border-white/15 text-sm" title="Speak To Stop">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>8. Pass Category *</span><span id="chk-bp-type" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <select id="bp-type" required class="glass-input flex-1 px-3 py-2.5 text-sm" onchange="syncBusPassUI()">
+                <option value="">Select Pass Category</option>
+                <option value="Student Free">Student Free</option>
+                <option value="Student Concessional">Student Concessional</option>
+                <option value="General Monthly">General Monthly</option>
+                <option value="Senior Citizen">Senior Citizen</option>
+              </select>
+              <button type="button" onclick="dictateSingleField('buspass', 7)" class="px-2.5 rounded-xl bg-white/10 hover:bg-teal-500/30 border border-white/15 text-sm" title="Speak Pass Category">🎙️</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-400 via-cyan-500 to-indigo-500 hover:opacity-95 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl transition">
+          🚀 Submit &amp; Open Seva Sindhu Portal
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== PAGE 3: SSP SCHOLARSHIP 2026-27 AI ==================== -->
+    <section id="page-ssp" class="page-section space-y-4">
+      <!-- Post-Matric vs Pre-Matric Toggle + Official Links -->
+      <div class="liquid-glass p-4 space-y-3 bg-gradient-to-r from-purple-500/15 via-indigo-500/15 to-cyan-500/15">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-purple-300">State Scholarship Portal • Karnataka 2026–27</div>
+            <h2 class="text-lg font-extrabold text-white">SSP Scholarship AI Assistant</h2>
+          </div>
+          <div class="flex bg-slate-950/65 p-1 rounded-2xl border border-white/15 text-xs font-bold w-fit">
+            <button id="ssp-mode-post" onclick="setSSPMode('post')" class="px-3.5 py-1.5 rounded-xl bg-purple-500 text-white shadow transition">Post-Matric</button>
+            <button id="ssp-mode-pre" onclick="setSSPMode('pre')" class="px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white transition">Pre-Matric</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <a href="https://ssp.postmatric.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-purple-400 hover:bg-purple-300 text-slate-950 font-extrabold text-xs transition">SSP Post-Matric ↗</a>
+          <a href="https://ssp.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs transition">SSP Main Portal ↗</a>
+          <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-300/35 text-cyan-100 font-semibold text-xs transition">NSP OTR ↗</a>
+        </div>
+      </div>
+
+      <!-- Live 2026-27 Deadline & Eligibility Status Pill -->
+      <div class="liquid-glass p-3.5 border-cyan-400/35 bg-cyan-500/10 flex items-start gap-2.5 text-xs">
+        <span class="text-base leading-none">📅</span>
+        <div class="space-y-0.5">
+          <div class="font-bold text-cyan-200">2026–27 Deadlines &amp; Eligibility Status</div>
+          <p id="ssp-eligibility-text" class="text-slate-200 leading-relaxed">
+            <b>OBC / Minority / Tech Ed:</b> Nov 30, 2026 • <b>Tribal / Collegiate:</b> Dec 31, 2026 • <b>SC Social Welfare:</b> Jan 31, 2027. <i>NSP OTR is mandatory for Post-Matric SC/ST/OBC.</i>
+          </p>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="liquid-glass p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-sm text-white">TurboVoice SSP Co-Pilot</div>
+            <div class="text-xs text-slate-300">Understands Indian lakhs, OBC 2A/3B, RD numbers &amp; multi-field speech in &lt;10ms!</div>
+          </div>
+          <button onclick="startWizard('ssp')" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-purple-400 via-indigo-400 to-cyan-400 hover:opacity-95 text-slate-950 font-extrabold text-xs shadow-lg transition">⚡ Start TurboVoice Fill</button>
+        </div>
+        <div>
+          <div class="flex justify-between text-[11px] text-slate-300 mb-1">
+            <span>SSP Readiness Progress</span>
+            <span id="ssp-progress-pct" class="font-bold text-purple-300">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-950/70 overflow-hidden border border-white/10">
+            <div id="ssp-progress-bar" class="h-full rounded-full bg-gradient-to-r from-purple-400 via-indigo-400 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Holographic SSP Student Dossier Card -->
+      <div class="holo-ssp-card p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-widest text-purple-200 font-bold">Karnataka SSP 2026–27 • Student Dossier</div>
+            <div id="ssp-prev-level" class="text-base font-black text-white tracking-tight">POST-MATRIC SCHOLARSHIP</div>
+          </div>
+          <span id="ssp-prev-pct-pill" class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold text-cyan-200">0% Ready</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs pt-1">
+          <div><div class="text-[10px] text-slate-300 uppercase">Student Name</div><div id="ssp-prev-name" class="font-bold text-sm text-white truncate">—</div></div>
+          <div><div class="text-[10px] text-slate-300 uppercase">Category</div><div id="ssp-prev-cat" class="font-bold text-sm text-purple-200 truncate">—</div></div>
+          <div><div class="text-[10px] text-slate-300 uppercase">Annual Income</div><div id="ssp-prev-income" class="font-bold text-sm text-emerald-200 truncate">—</div></div>
+          <div><div class="text-[10px] text-slate-300 uppercase">RD Number</div><div id="ssp-prev-rd" class="font-mono font-semibold text-xs text-amber-200 truncate">—</div></div>
+          <div><div class="text-[10px] text-slate-300 uppercase">College / Course</div><div id="ssp-prev-inst" class="font-semibold text-xs text-cyan-200 truncate">—</div></div>
+          <div><div class="text-[10px] text-slate-300 uppercase">Residence</div><div id="ssp-prev-res" class="font-semibold text-xs text-slate-100 truncate">—</div></div>
+        </div>
+      </div>
+
+      <!-- 9 Voice-Guided SSP Scholarship Fields -->
+      <form id="ssp-form" onsubmit="submitSSPForm(event)" class="liquid-glass p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-base text-white">9-Step SSP Scholarship Form</h3>
+          <button type="button" onclick="resetForm('ssp')" class="text-xs text-slate-300 hover:text-white underline">Clear Draft</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>1. Full Name (as per Aadhaar) *</span><span id="chk-ssp-name" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="ssp-name" type="text" required placeholder="e.g., Rahul Gowda" class="glass-input flex-1 px-3.5 py-2.5 text-sm" oninput="syncSSPUI()" />
+              <button type="button" onclick="dictateSingleField('ssp', 0)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>2. Aadhaar Number (12 digits) *</span><span id="chk-ssp-aadhaar" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="ssp-aadhaar" type="text" required maxlength="14" placeholder="XXXX XXXX XXXX" class="glass-input flex-1 px-3.5 py-2.5 text-sm font-mono" oninput="syncSSPUI()" />
+              <button type="button" onclick="dictateSingleField('ssp', 1)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>3. Mobile Number (10 digits) *</span><span id="chk-ssp-mobile" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="ssp-mobile" type="tel" required maxlength="10" placeholder="9845012345" class="glass-input flex-1 px-3.5 py-2.5 text-sm font-mono" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10); syncSSPUI();" />
+              <button type="button" onclick="dictateSingleField('ssp', 2)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>4. Caste Category *</span><span id="chk-ssp-cat" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <select id="ssp-cat" required class="glass-input flex-1 px-3 py-2.5 text-sm" onchange="syncSSPUI()">
+                <option value="">Select Category</option>
+                <option value="SC">SC (Social Welfare)</option>
+                <option value="ST">ST (Tribal Welfare)</option>
+                <option value="OBC (Cat-1)">OBC (Cat-1)</option>
+                <option value="OBC (2A)">OBC (2A)</option>
+                <option value="OBC (2B)">OBC (2B)</option>
+                <option value="OBC (3A)">OBC (3A)</option>
+                <option value="OBC (3B)">OBC (3B)</option>
+                <option value="Minority">Minority</option>
+                <option value="General / GM">General / GM</option>
+              </select>
+              <button type="button" onclick="dictateSingleField('ssp', 3)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>5. Annual Family Income (₹) *</span><span id="chk-ssp-income" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="ssp-income" type="text" required placeholder="e.g., ₹1,50,000" class="glass-input flex-1 px-3.5 py-2.5 text-sm" oninput="syncSSPUI()" />
+              <button type="button" onclick="dictateSingleField('ssp', 4)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>6. Caste / Income RD Number *</span><span id="chk-ssp-rd" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="ssp-rd" type="text" required placeholder="e.g., RD0038451234567" class="glass-input flex-1 px-3.5 py-2.5 text-sm font-mono" oninput="syncSSPUI()" />
+              <button type="button" onclick="dictateSingleField('ssp', 5)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span id="lbl-ssp-inst">7. Institution / College Name *</span><span id="chk-ssp-inst" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="ssp-inst" type="text" required placeholder="e.g., RV College of Engineering" class="glass-input flex-1 px-3.5 py-2.5 text-sm" oninput="syncSSPUI()" />
+              <button type="button" onclick="dictateSingleField('ssp', 6)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span id="lbl-ssp-course">8. Course &amp; Year *</span><span id="chk-ssp-course" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <input id="ssp-course" type="text" required placeholder="e.g., B.E. CSE 2nd Year" class="glass-input flex-1 px-3.5 py-2.5 text-sm" oninput="syncSSPUI()" />
+              <button type="button" onclick="dictateSingleField('ssp', 7)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
+            </div>
+          </div>
+
+          <div class="space-y-1 sm:col-span-2">
+            <label class="text-xs font-semibold text-slate-300 flex justify-between"><span>9. Residence Type *</span><span id="chk-ssp-res" class="hidden text-emerald-400 font-bold">✓</span></label>
+            <div class="flex gap-1.5">
+              <select id="ssp-res" required class="glass-input flex-1 px-3 py-2.5 text-sm" onchange="syncSSPUI()">
+                <option value="">Select Residence Type</option>
+                <option value="Day Scholar">Day Scholar</option>
+                <option value="Government Hosteller">Government Hosteller</option>
+                <option value="Private Hosteller">Private Hosteller</option>
+              </select>
+              <button type="button" onclick="dictateSingleField('ssp', 8)" class="px-2.5 rounded-xl bg-white/10 hover:bg-purple-500/30 border border-white/15 text-sm">🎙️</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-Submission Readiness Checklist -->
+        <div class="p-3.5 rounded-2xl bg-slate-950/50 border border-white/15 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Pre-Submission Readiness Checklist</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs text-slate-200">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-purple-400" /> Aadhaar-Bank Seeding (NPCI)</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-purple-400" /> NSP OTR Completed</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-purple-400" /> E-Attestation Ready</label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-400 via-indigo-500 to-cyan-400 hover:opacity-95 text-slate-950 font-extrabold text-sm sm:text-base shadow-xl transition">
+          🎓 Submit &amp; Open Official SSP Portal
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== PAGE 4: SERVICES ==================== -->
+    <section id="page-services" class="page-section space-y-4">
+      <div class="px-1">
+        <h2 class="text-2xl font-extrabold text-white">Karnataka Citizen Services</h2>
+        <p class="text-sm text-slate-300">BBMP Sahaaya 2.0, Pension Status, Guarantee Schemes &amp; Official Helplines.</p>
+      </div>
+
+      <!-- BBMP Sahaaya 2.0 -->
+      <div class="liquid-glass p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🏙️</span>
+            <div>
+              <h3 class="font-extrabold text-base text-white">BBMP Sahaaya 2.0 Complaint</h3>
+              <p class="text-xs text-slate-300">Speak your civic issue to draft, copy &amp; open Namma Bengaluru portal.</p>
+            </div>
+          </div>
+          <a href="https://nammabengaluru.org.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-100 font-bold text-xs">Open Portal ↗</a>
+        </div>
+        <form onsubmit="submitBBMPComplaint(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="bbmp-cat" required class="glass-input px-3 py-2.5 text-sm">
+            <option value="Pothole">🛣️ Pothole / Road Damage</option>
+            <option value="Garbage">🗑️ Garbage Collection</option>
+            <option value="Streetlight">💡 Streetlight Outage</option>
+            <option value="Water">🚰 Water Supply</option>
+            <option value="Drainage">💧 Drainage / Waterlogging</option>
+          </select>
+          <input id="bbmp-ward" type="text" required placeholder="Ward / Location (e.g., Jayanagar 4th Block)" class="glass-input px-3.5 py-2.5 text-sm" />
+          <div class="sm:col-span-2 flex gap-2">
+            <input id="bbmp-desc" type="text" required placeholder="Speak or type issue description..." class="glass-input flex-1 px-3.5 py-2.5 text-sm" />
+            <button type="button" onclick="voiceFillSingleInput('bbmp-desc', 'Speak your BBMP complaint...')" class="px-3.5 rounded-2xl bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/40 text-amber-100 font-bold text-sm">🎙️</button>
+          </div>
+          <button type="submit" class="sm:col-span-2 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg transition">
+            Save, Copy &amp; Open BBMP Portal
+          </button>
+        </form>
+      </div>
+
+      <!-- Pension Status Checker -->
+      <div class="liquid-glass p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">👴</span>
+            <div>
+              <h3 class="font-extrabold text-base text-white">Sandhya Suraksha / Old Age Pension</h3>
+              <p class="text-xs text-slate-300">Voice readout + direct DSSP Karnataka portal.</p>
+            </div>
+          </div>
+          <a href="https://dssp.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/35 text-xs font-bold text-indigo-100">DSSP Portal ↗</a>
+        </div>
+        <div class="flex gap-2">
+          <input id="pension-input" type="text" placeholder="Beneficiary ID or Aadhaar last 4 (e.g. 3421)" class="glass-input flex-1 px-3.5 py-2.5 text-sm" />
+          <button type="button" onclick="voiceFillSingleInput('pension-input', 'Say your Beneficiary ID...')" class="px-3 rounded-2xl bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/40 text-white text-sm">🎙️</button>
+          <button onclick="checkPensionStatus()" class="px-4 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs shrink-0">Check</button>
+        </div>
+        <div id="pension-result-box" class="hidden p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 space-y-2">
+          <p id="pension-result-text" class="text-sm text-white leading-relaxed"></p>
+          <button onclick="speakText(document.getElementById('pension-result-text').innerText)" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white">🔊 Read Aloud</button>
+        </div>
+      </div>
+
+      <!-- Guarantee Schemes -->
+      <div class="liquid-glass p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-extrabold text-base text-white">Karnataka Guarantee Schemes</h3>
+          <a href="https://sevasindhugs.karnataka.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-purple-500/25 hover:bg-purple-500/35 border border-purple-400/40 text-purple-100 font-bold text-xs">Official Portal ↗</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl bg-slate-950/45 border border-white/15 space-y-2">
+            <div class="font-bold text-sm text-white">👩 Gruha Lakshmi (₹2,000/mo)</div>
+            <p class="text-xs text-slate-300">Monthly financial assistance directly to women heads of BPL/APL households.</p>
+            <button onclick="listenScheme('lakshmi')" class="w-full py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-purple-200">🔊 Listen Aloud</button>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/45 border border-white/15 space-y-2">
+            <div class="font-bold text-sm text-white">⚡ Gruha Jyoti (200 Units Free)</div>
+            <p class="text-xs text-slate-300">Up to 200 units of free residential electricity every month across Karnataka.</p>
+            <button onclick="listenScheme('jyoti')" class="w-full py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-amber-200">🔊 Listen Aloud</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Karnataka Helplines -->
+      <div class="liquid-glass p-4 sm:p-5 space-y-3">
+        <h3 class="font-extrabold text-sm uppercase tracking-wider text-teal-300">Official Karnataka Helplines</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-950/45 border border-white/15 flex items-center justify-between gap-2">
+            <div><div class="text-slate-300">SSP Scholarship Helpline</div><div class="font-bold text-sm text-white">1902</div></div>
+            <div class="flex gap-1.5"><a href="tel:1902" class="px-2.5 py-1.5 rounded-xl bg-teal-500/25 text-teal-100 font-bold">📞 Call</a><button onclick="copySingleText('1902','SSP Helpline')" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-white">📋</button></div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-950/45 border border-white/15 flex items-center justify-between gap-2">
+            <div><div class="text-slate-300">Seva Sindhu Helpdesk</div><div class="font-bold text-sm text-white">080-24410574</div></div>
+            <div class="flex gap-1.5"><a href="tel:08024410574" class="px-2.5 py-1.5 rounded-xl bg-teal-500/25 text-teal-100 font-bold">📞 Call</a><button onclick="copySingleText('080-24410574','Seva Sindhu')" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-white">📋</button></div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-950/45 border border-white/15 flex items-center justify-between gap-2">
+            <div><div class="text-slate-300">KSRTC Bus Pass Helpline</div><div class="font-bold text-sm text-white">080-26252625</div></div>
+            <div class="flex gap-1.5"><a href="tel:08026252625" class="px-2.5 py-1.5 rounded-xl bg-teal-500/25 text-teal-100 font-bold">📞 Call</a><button onclick="copySingleText('080-26252625','KSRTC')" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-white">📋</button></div>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-950/45 border border-white/15 flex items-center justify-between gap-2">
+            <div><div class="text-slate-300">BBMP Sahaaya 2.0</div><div class="font-bold text-sm text-white">1533</div></div>
+            <div class="flex gap-1.5"><a href="tel:1533" class="px-2.5 py-1.5 rounded-xl bg-teal-500/25 text-teal-100 font-bold">📞 Call</a><button onclick="copySingleText('1533','BBMP')" class="px-2.5 py-1.5 rounded-xl bg-white/10 text-white">📋</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: MY APPS ==================== -->
+    <section id="page-myapps" class="page-section space-y-4">
+      <div class="px-1">
+        <h2 class="text-2xl font-extrabold text-white">My Applications</h2>
+        <p class="text-sm text-slate-300">Persistent history of Bus Pass, SSP Scholarship &amp; BBMP submissions.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setAppsFilter('all')" id="flt-all" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/20 text-white border border-white/25 transition">All</button>
+        <button onclick="setAppsFilter('buspass')" id="flt-buspass" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 text-slate-300 border border-white/15 transition">🚌 Bus Pass</button>
+        <button onclick="setAppsFilter('ssp')" id="flt-ssp" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 text-slate-300 border border-white/15 transition">🎓 SSP Scholarship</button>
+        <button onclick="setAppsFilter('bbmp')" id="flt-bbmp" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 text-slate-300 border border-white/15 transition">🏙️ BBMP</button>
+      </div>
+      <div id="myapps-list" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING STICKY AI CO-PILOT BAR ==================== -->
+  <div id="floating-copilot" class="hidden p-3.5 space-y-2.5">
+    <div class="flex items-center gap-3">
+      <!-- Large Pulsing Mic Button (Start / Done / Barge-In) -->
+      <button id="copilot-mic-btn" onclick="handleCopilotMicTap()" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 flex items-center justify-center shadow-lg shrink-0 transition hover:scale-105" title="Tap to Speak / Done Speaking (Spacebar)">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+        </svg>
+      </button>
+
+      <div class="min-w-0 flex-1 space-y-1">
+        <div class="flex items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="copilot-step-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 border border-cyan-300/35 truncate">Step 1/8: Full Name</span>
+            <span id="copilot-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-200 border border-white/15 shrink-0">Ready</span>
+          </div>
+          <button onclick="toggleEngineQuick()" id="copilot-engine-btn" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-200 border border-emerald-300/35 shrink-0">⚡ Live Speech</button>
+        </div>
+
+        <div id="copilot-transcript" class="text-xs sm:text-sm font-semibold text-white truncate">Tap Mic to speak — instant &amp; never cuts off</div>
+
+        <!-- Real-Time Live Microphone Volume HUD -->
+        <div class="flex items-center gap-2">
+          <div class="flex-1 h-2 rounded-full bg-slate-900/90 overflow-hidden border border-white/10">
+            <div id="copilot-vol-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-amber-400 transition-all duration-75" style="width: 0%"></div>
+          </div>
+          <span id="copilot-vol-pct" class="font-mono text-[10px] text-teal-300 w-7 text-right">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Voice Action Row (Done Speaking / Skip AI Speech) + Type Answer Fallback -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button id="copilot-done-btn" onclick="completeCurrentRecording()" class="hidden px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs shadow">✓ Done Speaking</button>
+      <button id="copilot-barge-btn" onclick="bargeInAndListen()" class="hidden px-3 py-1.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs shadow">⚡ Talk Now</button>
+
+      <form onsubmit="handleCopilotInlineSubmit(event)" class="flex-1 min-w-[140px] flex gap-1">
+        <input id="copilot-inline-input" type="text" placeholder="Type Answer..." class="glass-input flex-1 px-3 py-1.5 text-xs" />
+        <button type="submit" class="px-2.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs">✓</button>
+      </form>
+      <button onclick="retryCopilotField()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs">↺ Retry</button>
+      <button onclick="skipCopilotStep()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs">→ Skip</button>
+      <button onclick="autoFillDemoCurrentForm()" class="px-2.5 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/35 text-amber-200 font-bold text-xs">⚡ Demo</button>
+    </div>
+  </div>
+
+  <!-- ==================== 5-TAB FLOATING iOS GLASS BOTTOM DOCK ==================== -->
+  <nav class="ios-dock flex items-center justify-between gap-1" aria-label="Main Navigation">
+    <button id="dock-home" class="dock-btn active" onclick="navigateTo('home')">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+      <span>Home</span>
+    </button>
+    <button id="dock-buspass" class="dock-btn" onclick="navigateTo('buspass')">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+      <span>Bus Pass</span>
+    </button>
+    <button id="dock-ssp" class="dock-btn" onclick="navigateTo('ssp')">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+      <span>SSP</span>
+    </button>
+    <button id="dock-services" class="dock-btn" onclick="navigateTo('services')">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+      <span>Services</span>
+    </button>
+    <button id="dock-myapps" class="dock-btn" onclick="navigateTo('myapps')">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
+      <span>My Apps</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL 1: VOICE SETTINGS & MIC TEST ==================== -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="liquid-glass max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">🎙️ Bulletproof Voice v7 Studio</h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white">✕</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Voice Recognition Engine</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
+          <button onclick="setVoiceEngine('live')" id="eng-live" class="py-2.5 px-2 rounded-xl bg-emerald-400/25 text-emerald-200 border border-emerald-300/35">⚡ Live Speech (Instant Default)</button>
+          <button onclick="setVoiceEngine('gemini')" id="eng-gemini" class="py-2.5 px-2 rounded-xl bg-white/10 text-slate-300 border border-white/15">🎙️ Gemini Mic (WAV Cloud)</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Speed Preset</div>
+        <div class="grid grid-cols-3 gap-1.5 text-xs font-bold">
+          <button onclick="setSpeedPreset('turbo')" id="spd-turbo" class="py-2 rounded-xl bg-cyan-400/25 text-cyan-200 border border-cyan-300/35">⚡ Turbo 1.15x</button>
+          <button onclick="setSpeedPreset('balanced')" id="spd-balanced" class="py-2 rounded-xl bg-white/10 text-slate-300 border border-white/15">🎯 Balanced 1.0x</button>
+          <button onclick="setSpeedPreset('senior')" id="spd-senior" class="py-2 rounded-xl bg-white/10 text-slate-300 border border-white/15">🐢 Senior 0.85x</button>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-slate-950/55 border border-white/15 space-y-2.5">
+        <div class="flex justify-between text-xs text-slate-300">
+          <span>Mic Hardware Test (Isolated)</span>
+          <span id="diag-vol-pct" class="font-mono font-bold text-teal-300">0%</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden border border-white/10 p-0.5">
+          <div id="diag-vol-bar" class="h-full rounded-full bg-gradient-to-r from-teal-400 via-emerald-400 to-amber-400 transition-all duration-75" style="width: 0%"></div>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-mic-test" onclick="toggleMicDiagnostics()" class="flex-1 py-2 rounded-xl bg-teal-400 text-slate-950 font-extrabold text-xs">🎙️ Test Mic (5s)</button>
+          <button onclick="speakText('Namaskara! BolkeSarkar TurboVoice v6 speaker is ready.')" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs">🔊 Test Speaker</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: CONFIRMATION RECEIPT & PORTAL HANDOFF ==================== -->
+  <div id="modal-receipt" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="liquid-glass max-w-lg w-full p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between no-print">
+        <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-emerald-200 text-xs font-bold">✅ Ready for Official Portal</span>
+        <button onclick="closeModal('modal-receipt')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white">✕</button>
+      </div>
+      <div>
+        <h3 id="receipt-title" class="text-xl font-extrabold text-white">Application Ready</h3>
+        <p class="text-xs text-slate-300 mt-1">Reference ID: <span id="receipt-ref-id" class="font-mono font-bold text-amber-300">REF-00000</span></p>
+      </div>
+
+      <button id="receipt-portal-btn" onclick="copyAllAndOpenPortal()"
+         class="no-print block w-full text-center py-3.5 rounded-2xl bg-gradient-to-r from-teal-400 via-emerald-400 to-indigo-500 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-xl transition">
+        🌐 Copy All &amp; Open Official Portal ↗
+      </button>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-300">1-Click Field Copy Deck</span>
+          <button onclick="copyAllReceiptDetails()" class="no-print px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold text-white">📋 Copy All</button>
+        </div>
+        <div id="receipt-copy-deck" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 no-print">
+        <button onclick="downloadReceiptTxt()" class="py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs transition">⬇️ Download (.txt)</button>
+        <button onclick="window.print()" class="py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-xs transition">🖨️ Print / PDF</button>
+      </div>
+    </div>
+  </div>
+  <!-- ==================== BULLETPROOF VOICE v7 ENGINE & APP LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & STRICT STATE MACHINE
+    // =========================================================================
+    const apiKey = ""; // Auto-provided at runtime
+    const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+    let currentPage = 'home';
+    let currentLang = 'en';
+    let speedPreset = 'turbo'; // 'turbo' (1.15) | 'balanced' (1.0) | 'senior' (0.85)
+    let speechRate = 1.15;
+    let isMuted = false;
+    let isSeniorMode = false;
+    let voiceEngine = 'live'; // DEFAULT: Mode B 'live' (Instant, Zero API Busy, Always-On Auto-Restart) | Mode A 'gemini' (WAV Cloud Fallback)
+    let sspMode = 'post';
+    let appsFilter = 'all';
+
+    // Strict Form Isolation State
+    let busStepIndex = 0;
+    let sspStepIndex = 0;
+    let activeTarget = null; // 'home' | 'buspass' | 'ssp' | 'input-fill' | null
+    let wizardAutoAdvance = false;
+    let targetInputId = null;
+
+    // Bulletproof Voice Hardware & Lifecycle State
+    let orbState = 'idle'; // 'idle' | 'listening' | 'speaking' | 'thinking'
+    let orbPulse = 0;
+    let isListening = false;
+    let userStopped = false;
+    let activeRecognition = null;
+    let lastLiveTranscript = '';
+    let liveRestartTimer = null;
+    let ttsWatchdogTimer = null;
+    let handoverTimer = null;
+
+    // Mode A (Gemini Mic) & Diagnostics MediaRecorder + Web Audio Volume Meter
+    let micStream = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let meterAudioCtx = null;
+    let meterAnimFrame = null;
+    let diagActive = false;
+
+    // Output-only Web Audio Chime Context
+    let chimeCtx = null;
+
+    let myApplications = [];
+    let lastReceipt = null;
+
+    const I18N = {
+      en: { subtitle: "Zero-Lag Voice Assistant", greeting: "Namaskara! Speak to fill Karnataka forms instantly.", subtext: "Tap the Plasma Orb (or press Spacebar) and speak in English, Kannada, or Hindi.", speechLang: "en-IN", code: "EN" },
+      kn: { subtitle: "ಕರ್ನಾಟಕ ಧ್ವನಿ ಸಹಾಯಕ", greeting: "ನಮಸ್ಕಾರ! ಸರ್ಕಾರಿ ಅರ್ಜಿಗಳನ್ನು ತಕ್ಷಣ ತುಂಬಿ.", subtext: "ಗೋಳವನ್ನು ಒತ್ತಿ ಮತ್ತು ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಹಿಂದಿಯಲ್ಲಿ ಮಾತನಾಡಿ.", speechLang: "kn-IN", code: "ಕನ್ನಡ" },
+      hi: { subtitle: "कर्नाटक वॉयस सहायक", greeting: "नमस्कार! बोलकर सरकारी फॉर्म तुरंत भरें।", subtext: "गोले पर टैप करें और हिंदी, कन्नड़ या अंग्रेज़ी में बोलें।", speechLang: "hi-IN", code: "हिन्दी" }
+    };
+
+    const BUSPASS_STEPS = [
+      { id: 'bp-name',    key: 'name',    label: 'Full Name',       shortQ: "What is your full name?",         demo: "Rohan Kumar" },
+      { id: 'bp-aadhaar', key: 'aadhaar', label: 'Aadhaar Number',  shortQ: "Say your 12-digit Aadhaar.",      demo: "[Aadhaar Redacted]" },
+      { id: 'bp-inst',    key: 'inst',    label: 'College/School',  shortQ: "Which college or school?",        demo: "RV College of Engineering" },
+      { id: 'bp-course',  key: 'course',  label: 'Course / Class',  shortQ: "Which course or class?",          demo: "B.E. CSE 3rd Year" },
+      { id: 'bp-corp',    key: 'corp',    label: 'Bus Corporation', shortQ: "BMTC, KSRTC, NWKRTC or KKRTC?",   demo: "BMTC" },
+      { id: 'bp-from',    key: 'from',    label: 'From Stop',       shortQ: "Your boarding From stop?",        demo: "Kengeri Bus Stand" },
+      { id: 'bp-to',      key: 'to',      label: 'To Stop',         shortQ: "Your destination To stop?",       demo: "Majestic Kempegowda" },
+      { id: 'bp-type',    key: 'type',    label: 'Pass Category',   shortQ: "Student Free, Concessional, or Monthly?", demo: "Student Free" }
+    ];
+
+    const SSP_STEPS = [
+      { id: 'ssp-name',    key: 'name',    label: 'Full Name',      shortQ: "Student full name?",              demo: "Rahul Gowda" },
+      { id: 'ssp-aadhaar', key: 'aadhaar', label: 'Aadhaar Number', shortQ: "Say your 12-digit Aadhaar.",      demo: "4512 8890 3421" },
+      { id: 'ssp-mobile',  key: 'mobile',  label: 'Mobile Number',  shortQ: "10-digit mobile number?",         demo: "9845012345" },
+      { id: 'ssp-cat',     key: 'cat',     label: 'Caste Category', shortQ: "Caste category like SC, ST, or OBC 2A?", demo: "OBC (2A)" },
+      { id: 'ssp-income',  key: 'income',  label: 'Annual Income',  shortQ: "Annual family income?",           demo: "₹1,50,000" },
+      { id: 'ssp-rd',      key: 'rd',      label: 'RD Number',      shortQ: "Caste or income RD number?",      demo: "RD0038451234567" },
+      { id: 'ssp-inst',    key: 'inst',    label: 'Institution',    shortQ: "College or school name?",         demo: "RV College of Engineering" },
+      { id: 'ssp-course',  key: 'course',  label: 'Course & Year',  shortQ: () => sspMode === 'post' ? "Course and year?" : "Which class?", demo: "B.E. CSE 2nd Year" },
+      { id: 'ssp-res',     key: 'res',     label: 'Residence Type', shortQ: "Day scholar or hosteller?",       demo: "Day Scholar" }
+    ];
+
+    const SAMPLE_APPS = [
+      {
+        id: "SSP-2026-84192", category: "ssp", type: "SSP Post-Matric Scholarship",
+        summary: "Rahul Gowda • OBC (2A) • ₹1,50,000 • RD0038451234567",
+        date: "29 Nov 2026", status: "Ready for Portal",
+        url: "https://ssp.postmatric.karnataka.gov.in/",
+        badgeClass: "bg-purple-400/20 text-purple-200 border-purple-300/35",
+        fields: [
+          { label: "Full Name", val: "Rahul Gowda" },
+          { label: "Caste Category", val: "OBC (2A)" },
+          { label: "Annual Income", val: "₹1,50,000" },
+          { label: "RD Number", val: "RD0038451234567" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. INIT, PERSISTENCE, SPACEBAR BARGE-IN & CANVAS PLASMA ORB
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedData();
+      syncBusPassUI();
+      syncSSPUI();
+      renderMyApps();
+      initPlasmaOrb();
+
+      // Global Spacebar Instant Barge-In (when not typing in an input/select)
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+          e.preventDefault();
+          if (currentPage === 'home') toggleHomeVoice();
+          else if (currentPage === 'buspass' || currentPage === 'ssp') handleCopilotMicTap();
+        }
+      });
+    });
+
+    function loadSavedData() {
+      try {
+        const apps = localStorage.getItem('bolkesarkar_apps_v6');
+        myApplications = apps ? JSON.parse(apps) : [...SAMPLE_APPS];
+        const bp = JSON.parse(localStorage.getItem('bolkesarkar_bp_v6') || '{}');
+        BUSPASS_STEPS.forEach(s => { if (bp[s.id]) { const el = document.getElementById(s.id); if (el) el.value = bp[s.id]; } });
+        const sp = JSON.parse(localStorage.getItem('bolkesarkar_ssp_v6') || '{}');
+        SSP_STEPS.forEach(s => { if (sp[s.id]) { const el = document.getElementById(s.id); if (el) el.value = sp[s.id]; } });
+      } catch (e) { myApplications = [...SAMPLE_APPS]; }
+    }
+
+    function saveDraft(type) {
+      try {
+        const steps = type === 'ssp' ? SSP_STEPS : BUSPASS_STEPS;
+        const obj = {};
+        steps.forEach(s => { const el = document.getElementById(s.id); if (el) obj[s.id] = el.value; });
+        localStorage.setItem(type === 'ssp' ? 'bolkesarkar_ssp_v6' : 'bolkesarkar_bp_v6', JSON.stringify(obj));
+      } catch (e) {}
+    }
+
+    function saveMyApps() {
+      try { localStorage.setItem('bolkesarkar_apps_v6', JSON.stringify(myApplications)); } catch (e) {}
+    }
+
+    // Pleasant Soft-Pop Web Audio Confirmation Chime (Output-only, zero mic lock)
+    function playConfirmChime() {
+      if (isMuted) return;
+      try {
+        if (!chimeCtx) chimeCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (chimeCtx.state === 'suspended') chimeCtx.resume();
+        const osc = chimeCtx.createOscillator();
+        const gain = chimeCtx.createGain();
+        osc.type = 'sine';
+        const now = chimeCtx.currentTime;
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(990, now + 0.08);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain);
+        gain.connect(chimeCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } catch (e) {}
+    }
+
+    function initPlasmaOrb() {
+      const canvas = document.getElementById('plasma-orb-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+      const palettes = {
+        idle:      ['#38bdf8', '#6366f1', '#06b6d4'],
+        speaking:  ['#8b5cf6', '#a855f7', '#6366f1'],
+        listening: ['#10b981', '#2dd4bf', '#34d399'],
+        thinking:  ['#f59e0b', '#fbbf24', '#fb7185']
+      };
+
+      function draw() {
+        t += 0.04;
+        orbPulse *= 0.92; // smooth decay from speech activity pulses
+        const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
+        ctx.clearRect(0, 0, w, h);
+        const cols = palettes[orbState] || palettes.idle;
+        const boost = orbState === 'listening' ? (8 + orbPulse * 20) : (orbState === 'speaking' ? (Math.sin(t * 4) * 0.5 + 0.5) * 14 : 4);
+        const baseR = 54 + boost * 0.42;
+
+        const halo = ctx.createRadialGradient(cx, cy, baseR * 0.4, cx, cy, baseR + 26);
+        halo.addColorStop(0, cols[0] + '88');
+        halo.addColorStop(0.6, cols[1] + '33');
+        halo.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath(); ctx.arc(cx, cy, baseR + 26, 0, Math.PI * 2); ctx.fill();
+
+        for (let i = 0; i < 3; i++) {
+          const angle = t * (1 + i * 0.35) + i * 2.1;
+          const ox = cx + Math.cos(angle) * (8 + boost * 0.3);
+          const oy = cy + Math.sin(angle * 1.2) * (8 + boost * 0.3);
+          const grad = ctx.createRadialGradient(ox, oy, 4, cx, cy, baseR);
+          grad.addColorStop(0, cols[i] + 'ee');
+          grad.addColorStop(1, cols[(i + 1) % 3] + '00');
+          ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.fill();
+        }
+
+        const spec = ctx.createRadialGradient(cx - 18, cy - 20, 2, cx, cy, baseR);
+        spec.addColorStop(0, 'rgba(255,255,255,0.65)');
+        spec.addColorStop(0.45, 'rgba(255,255,255,0.10)');
+        spec.addColorStop(1, 'rgba(15,23,42,0.25)');
+        ctx.fillStyle = spec;
+        ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.fill();
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 3. UI, NAVIGATION & SETTINGS
+    // =========================================================================
+    function setDynamicIsland(text, active = false) {
+      const island = document.getElementById('dynamic-island');
+      const eq = document.getElementById('island-eq');
+      const stopBtn = document.getElementById('island-stop-btn');
+      document.getElementById('island-text').textContent = text;
+      document.getElementById('island-lang').textContent = I18N[currentLang].code;
+      island.classList.toggle('island-expanded', active);
+      eq.classList.toggle('eq-active', active);
+      stopBtn.classList.toggle('hidden', !active);
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.innerHTML = `<span class="text-emerald-400">●</span><span>${msg}</span>`;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 2300);
+    }
+
+    function navigateTo(page) {
+      stopAllVoice(true);
+      currentPage = page;
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const t = document.getElementById(`page-${page}`);
+      if (t) t.classList.add('active');
+      document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+      const d = document.getElementById(`dock-${page}`);
+      if (d) d.classList.add('active');
+
+      const copilot = document.getElementById('floating-copilot');
+      if (page === 'buspass' || page === 'ssp') {
+        copilot.classList.remove('hidden');
+        updateCopilotBanner(page);
+      } else {
+        copilot.classList.add('hidden');
+        clearActiveFieldRings();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (page === 'myapps') renderMyApps();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      ['en', 'kn', 'hi'].forEach(l => {
+        document.getElementById(`lang-${l}`).className = l === lang
+          ? "px-2 py-1 rounded-full text-[11px] font-semibold transition bg-white/20 text-white"
+          : "px-2 py-1 rounded-full text-[11px] font-semibold transition text-slate-300 hover:text-white";
+      });
+      document.getElementById('header-subtitle').textContent = I18N[lang].subtitle;
+      document.getElementById('home-greeting').textContent = I18N[lang].greeting;
+      document.getElementById('home-subtext').textContent = I18N[lang].subtext;
+      document.getElementById('island-lang').textContent = I18N[lang].code;
+      showToast(`Language: ${I18N[lang].code}`);
+    }
+
+    function setSpeedPreset(preset) {
+      speedPreset = preset;
+      const map = { turbo: { r: 1.15, lbl: '⚡ Turbo' }, balanced: { r: 1.0, lbl: '🎯 Balanced' }, senior: { r: 0.85, lbl: '🐢 Senior' } };
+      speechRate = map[preset].r;
+      document.getElementById('btn-speed-preset').textContent = map[preset].lbl;
+      ['turbo', 'balanced', 'senior'].forEach(p => {
+        const el = document.getElementById(`spd-${p}`);
+        if (el) el.className = p === preset
+          ? "py-2 rounded-xl bg-cyan-400/25 text-cyan-200 border border-cyan-300/35"
+          : "py-2 rounded-xl bg-white/10 text-slate-300 border border-white/15";
+      });
+      showToast(`Speed: ${map[preset].lbl}`);
+    }
+
+    function cycleSpeedPreset() {
+      const order = ['turbo', 'balanced', 'senior'];
+      setSpeedPreset(order[(order.indexOf(speedPreset) + 1) % order.length]);
+    }
+
+    function setVoiceEngine(eng) {
+      voiceEngine = eng;
+      const cBtn = document.getElementById('copilot-engine-btn');
+      if (cBtn) cBtn.textContent = eng === 'gemini' ? '🎙️ Gemini Mic' : '⚡ Live Speech';
+      ['gemini', 'live'].forEach(e => {
+        const el = document.getElementById(`eng-${e}`);
+        if (el) el.className = e === eng
+          ? "py-2.5 px-2 rounded-xl bg-emerald-400/25 text-emerald-200 border border-emerald-300/35"
+          : "py-2.5 px-2 rounded-xl bg-white/10 text-slate-300 border border-white/15";
+      });
+      showToast(`Engine: ${eng === 'gemini' ? 'Gemini Mic (Never Cuts Off)' : 'Live Speech (Always-On)'}`);
+    }
+
+    function toggleEngineQuick() {
+      setVoiceEngine(voiceEngine === 'gemini' ? 'live' : 'gemini');
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted);
+      if (isMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      showToast(isMuted ? "Audio muted" : "Audio enabled");
+    }
+
+    function toggleSeniorMode() {
+      isSeniorMode = !isSeniorMode;
+      document.body.classList.toggle('senior-mode', isSeniorMode);
+      document.getElementById('btn-senior').classList.toggle('bg-amber-400/30', isSeniorMode);
+      if (isSeniorMode) setSpeedPreset('senior');
+      showToast(isSeniorMode ? "Senior Mode ON" : "Senior Mode OFF");
+    }
+
+    function openModal(id) { const m = document.getElementById(id); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
+    function closeModal(id) { const m = document.getElementById(id); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
+    function closeSettingsModal() { if (diagActive) toggleMicDiagnostics(); closeModal('modal-settings'); }
+
+    // =========================================================================
+    // 4. HARDWARE CLEANUP, LIVE VOLUME METER & 4s WATCHDOG TTS
+    // =========================================================================
+    function updateVolumeMeters(pct) {
+      orbPulse = Math.min(1, pct / 60);
+      const cb = document.getElementById('copilot-vol-bar');
+      const cp = document.getElementById('copilot-vol-pct');
+      const hb = document.getElementById('home-vol-bar');
+      const hp = document.getElementById('home-vol-pct');
+      const db = document.getElementById('diag-vol-bar');
+      const dp = document.getElementById('diag-vol-pct');
+      if (cb) cb.style.width = `${pct}%`;
+      if (cp) cp.textContent = `${pct}%`;
+      if (hb) hb.style.width = `${pct}%`;
+      if (hp) hp.textContent = `${pct}%`;
+      if (diagActive && db) db.style.width = `${pct}%`;
+      if (diagActive && dp) dp.textContent = `${pct}%`;
+    }
+
+    function startLiveVolumeMeter(stream) {
+      try {
+        meterAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = meterAudioCtx.createMediaStreamSource(stream);
+        const analyser = meterAudioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        const tick = () => {
+          if (!isListening && !diagActive) { updateVolumeMeters(0); return; }
+          analyser.getByteFrequencyData(data);
+          let sum = 0;
+          for (let i = 0; i < data.length; i++) sum += data[i];
+          const pct = Math.min(100, Math.round((sum / data.length) * 2.1));
+          updateVolumeMeters(pct);
+          meterAnimFrame = requestAnimationFrame(tick);
+        };
+        tick();
+      } catch (e) {}
+    }
+
+    function releaseMicHardware() {
+      if (meterAnimFrame) { cancelAnimationFrame(meterAnimFrame); meterAnimFrame = null; }
+      if (micStream) {
+        micStream.getTracks().forEach(track => track.stop());
+        micStream = null;
+      }
+      if (meterAudioCtx && meterAudioCtx.state !== 'closed') {
+        try { meterAudioCtx.close(); } catch (e) {}
+      }
+      meterAudioCtx = null;
+      diagActive = false;
+      updateVolumeMeters(0);
+    }
+
+    function setCopilotStatus(label, colorClass = "bg-slate-800 text-slate-200") {
+      const b = document.getElementById('copilot-status-badge');
+      if (!b) return;
+      b.textContent = label;
+      b.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border border-white/15 shrink-0 ${colorClass}`;
+    }
+
+    function speakText(text, onEndCallback = null) {
+      clearTimeout(ttsWatchdogTimer);
+      clearTimeout(handoverTimer);
+      if (isMuted || !('speechSynthesis' in window)) {
+        if (onEndCallback) handoverTimer = setTimeout(onEndCallback, 120);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = I18N[currentLang].speechLang;
+        utter.rate = speechRate;
+        const voices = window.speechSynthesis.getVoices();
+        const pref = voices.find(v => v.lang.toLowerCase().includes(I18N[currentLang].speechLang.toLowerCase()))
+          || voices.find(v => v.lang.toLowerCase().includes('in'));
+        if (pref) utter.voice = pref;
+
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(ttsWatchdogTimer);
+          orbState = 'idle';
+          document.getElementById('copilot-barge-btn')?.classList.add('hidden');
+          if (!isListening) {
+            setDynamicIsland("BolkeSarkar v7 Ready", false);
+            setCopilotStatus("Ready");
+          }
+          if (onEndCallback) handoverTimer = setTimeout(onEndCallback, 180);
+        };
+
+        // 4-second TTS Watchdog so speech NEVER blocks the mic
+        ttsWatchdogTimer = setTimeout(done, 4000);
+        utter.onstart = () => {
+          orbState = 'speaking';
+          setDynamicIsland("AI Speaking...", true);
+          setCopilotStatus("Speaking", "bg-purple-500/30 text-purple-200");
+          if (currentPage === 'buspass' || currentPage === 'ssp') {
+            document.getElementById('copilot-barge-btn')?.classList.remove('hidden');
+          }
+        };
+        utter.onend = () => done();
+        utter.onerror = () => done();
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (onEndCallback) handoverTimer = setTimeout(onEndCallback, 180);
+      }
+    }
+
+    function bargeInAndListen() {
+      if (currentPage !== 'buspass' && currentPage !== 'ssp') return;
+      clearTimeout(ttsWatchdogTimer);
+      clearTimeout(handoverTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('copilot-barge-btn')?.classList.add('hidden');
+      startListening(currentPage);
+    }
+
+    // =========================================================================
+    // 5. BULLETPROOF v7 DUAL-MODE VOICE ENGINE
+    //    Mode A: Gemini Mic (Default - MediaRecorder + AnalyserNode, Never Cuts Off)
+    //    Mode B: Live Speech (Web Speech API, continuous=true, auto-restart 150ms)
+    // =========================================================================
+    function startListening(target) {
+      clearTimeout(ttsWatchdogTimer);
+      clearTimeout(handoverTimer);
+      clearTimeout(liveRestartTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('copilot-barge-btn')?.classList.add('hidden');
+      if (activeRecognition) { try { activeRecognition.abort(); } catch (e) {} activeRecognition = null; }
+      releaseMicHardware();
+
+      activeTarget = target;
+      userStopped = false;
+      isListening = true;
+      orbState = 'listening';
+
+      if (voiceEngine === 'gemini') {
+        startGeminiMic(target);
+      } else {
+        startAlwaysOnLiveSpeech(target);
+      }
+    }
+
+    // MODE A: Gemini Mic (Recommended - Never Cuts Off)
+    async function startGeminiMic(target) {
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        document.getElementById('mic-blocked-banner').classList.add('hidden');
+        recordedChunks = [];
+        const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
+          : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm'
+          : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : ''));
+        mediaRecorder = mimeType ? new MediaRecorder(micStream, { mimeType }) : new MediaRecorder(micStream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.start(200);
+
+        startLiveVolumeMeter(micStream);
+        updateListeningUI(true, "🎙️ Recording... Speak freely, tap Done Speaking when finished");
+        setDynamicIsland("Listening (Tap Done Speaking)", true);
+        setCopilotStatus("Listening", "bg-emerald-500/30 text-emerald-200");
+        document.getElementById('copilot-done-btn')?.classList.remove('hidden');
+      } catch (err) {
+        isListening = false;
+        orbState = 'idle';
+        updateListeningUI(false);
+        setCopilotStatus("Mic Blocked", "bg-rose-500/30 text-rose-200");
+        document.getElementById('mic-blocked-banner').classList.remove('hidden');
+        showToast("Mic permission denied. Allow mic or use Type Answer.");
+      }
+    }
+
+    async function completeCurrentRecording() {
+      if (!isListening) return;
+      userStopped = true;
+      const target = activeTarget;
+
+      if (voiceEngine === 'gemini' && mediaRecorder && mediaRecorder.state !== 'inactive') {
+        await finishGeminiMic(target);
+      } else {
+        const buffered = lastLiveTranscript.trim();
+        lastLiveTranscript = '';
+        if (activeRecognition) {
+          try { activeRecognition.abort(); } catch (e) {}
+          activeRecognition = null;
+        }
+        isListening = false;
+        orbState = 'idle';
+        updateListeningUI(false);
+        document.getElementById('copilot-done-btn')?.classList.add('hidden');
+        updateVolumeMeters(0);
+        setCopilotStatus("Ready");
+        if (buffered) {
+          handleFinalTranscript([buffered], target);
+        }
+      }
+    }
+
+    // Encode recorded WebM/MP4 Blob into clean 16kHz Mono PCM WAV for 100% Gemini API compatibility
+    async function convertBlobToWavBase64(blob) {
+      try {
+        const arrayBuf = await blob.arrayBuffer();
+        const ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+        const decoded = await ctx.decodeAudioData(arrayBuf);
+        const channel = decoded.getChannelData(0);
+        const pcm16 = new Int16Array(channel.length);
+        for (let i = 0; i < channel.length; i++) {
+          const s = Math.max(-1, Math.min(1, channel[i]));
+          pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+        }
+        const wavBuf = new ArrayBuffer(44 + pcm16.length * 2);
+        const view = new DataView(wavBuf);
+        const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + pcm16.length * 2, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, decoded.sampleRate, true);
+        view.setUint32(28, decoded.sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, pcm16.length * 2, true);
+        new Int16Array(wavBuf, 44).set(pcm16);
+        try { ctx.close(); } catch (e) {}
+
+        const bytes = new Uint8Array(wavBuf);
+        let binary = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return { base64: btoa(binary), mimeType: 'audio/wav' };
+      } catch (e) {
+        const base64 = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onloadend = () => resolve(r.result.split(',')[1]);
+          r.onerror = reject;
+          r.readAsDataURL(blob);
+        });
+        return { base64, mimeType: blob.type.includes('mp4') ? 'audio/mp4' : 'audio/webm' };
+      }
+    }
+
+    async function fetchGeminiWithBackoff(payload, maxRetries = 3) {
+      let delay = 800;
+      for (let attempt = 0; attempt < maxRetries; attempt++) {
+        try {
+          const res = await fetch(GEMINI_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) return await res.json();
+          if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+        } catch (e) {
+          if (attempt === maxRetries - 1) throw e;
+        }
+        await new Promise(r => setTimeout(r, delay));
+        delay *= 2;
+      }
+      throw new Error("Gemini API unavailable");
+    }
+
+    async function finishGeminiMic(target) {
+      isListening = false;
+      orbState = 'thinking';
+      updateListeningUI(false);
+      document.getElementById('copilot-done-btn')?.classList.add('hidden');
+      setDynamicIsland("Gemini Processing Voice...", true);
+      setCopilotStatus("Processing", "bg-amber-500/30 text-amber-200");
+
+      const blob = await new Promise(res => {
+        mediaRecorder.onstop = () => res(new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' }));
+        mediaRecorder.stop();
+      });
+      releaseMicHardware();
+
+      if (blob.size < 400) {
+        orbState = 'idle';
+        setCopilotStatus("Too Short", "bg-amber-500/30 text-amber-200");
+        showToast("No audio captured. Tap Mic and speak clearly.");
+        return;
+      }
+
+      try {
+        const { base64, mimeType } = await convertBlobToWavBase64(blob);
+
+        let contextHint = "Transcribe this Indian-English, Kannada, or Hindi voice input cleanly. Return ONLY the spoken words or exact value.";
+        if (target === 'buspass' || target === 'ssp') {
+          const step = getSteps(target)[getStepIndex(target)];
+          contextHint = `Transcribe this Indian-English, Kannada, or Hindi audio for the Karnataka government form field "${step.label}". Convert spoken numbers to digits, convert Indian lakhs (e.g. 1.5 lakh -> ₹1,50,000), format RD numbers cleanly. Return ONLY the clean value or spoken text with no extra commentary.`;
+        }
+
+        const data = await fetchGeminiWithBackoff({
+          contents: [{ parts: [
+            { text: contextHint },
+            { inlineData: { mimeType, data: base64 } }
+          ] }]
+        });
+
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (text) {
+          handleFinalTranscript([text], target);
+        } else {
+          orbState = 'idle';
+          setCopilotStatus("Retry", "bg-amber-500/30 text-amber-200");
+          showToast("Couldn't hear clearly. Tap Mic to retry.");
+          setDynamicIsland("BolkeSarkar v7 Ready", false);
+        }
+      } catch (e) {
+        orbState = 'idle';
+        setCopilotStatus("Switched to Live", "bg-cyan-500/30 text-cyan-200");
+        setVoiceEngine('live');
+        showToast("Switched to instant Live Speech! Tap Mic to speak.");
+        setDynamicIsland("Live Speech Ready", false);
+      }
+    }
+
+    // MODE B: Always-On Live Speech (Fresh instance + continuous=true + 150ms auto-restart)
+    function startAlwaysOnLiveSpeech(target) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast("Browser doesn't support Live Speech. Auto-switched to Gemini Mic.");
+        setVoiceEngine('gemini');
+        startGeminiMic(target);
+        return;
+      }
+
+      try {
+        lastLiveTranscript = '';
+        const rec = new SpeechRec(); // Fresh instance on every start
+        rec.lang = I18N[currentLang].speechLang;
+        rec.continuous = true;
+        rec.interimResults = true;
+        rec.maxAlternatives = 3;
+        activeRecognition = rec;
+
+        updateListeningUI(true, "⚡ Live Speech Always-On... Speak now");
+        setDynamicIsland("Live Speech Listening...", true);
+        setCopilotStatus("Listening", "bg-emerald-500/30 text-emerald-200");
+        document.getElementById('copilot-done-btn')?.classList.remove('hidden');
+
+        rec.onsoundstart = () => { updateVolumeMeters(65); };
+        rec.onspeechstart = () => { updateVolumeMeters(88); updateListeningUI(true, "Hearing you..."); };
+
+        rec.onresult = (event) => {
+          updateVolumeMeters(80);
+          const res = event.results[event.results.length - 1];
+          const primary = res[0].transcript.trim();
+          lastLiveTranscript = primary;
+
+          if (!res.isFinal) {
+            showLivePreview(primary, target);
+            return;
+          }
+
+          // Finalized utterance received — stop this cycle and process
+          lastLiveTranscript = '';
+          userStopped = true;
+          isListening = false;
+          try { rec.abort(); } catch (e) {}
+          activeRecognition = null;
+          updateListeningUI(false);
+          document.getElementById('copilot-done-btn')?.classList.add('hidden');
+          updateVolumeMeters(0);
+
+          const alternatives = [];
+          for (let i = 0; i < res.length; i++) {
+            if (res[i]?.transcript) alternatives.push(res[i].transcript.trim());
+          }
+          handleFinalTranscript(alternatives, target);
+        };
+
+        rec.onerror = (event) => {
+          if (userStopped || !isListening) return;
+          if (['network', 'not-allowed', 'service-not-allowed'].includes(event.error)) {
+            userStopped = true;
+            isListening = false;
+            activeRecognition = null;
+            showToast(`Live Speech blocked (${event.error} — common in Brave/iframes). Auto-switched to Gemini Mic!`);
+            setVoiceEngine('gemini');
+            startListening(target);
+            return;
+          }
+          // Ignore 'no-speech' — onend will auto-restart after 150ms
+        };
+
+        rec.onend = () => {
+          activeRecognition = null;
+          if (!userStopped && isListening) {
+            // NEVER turn off after a few seconds of silence — auto-restart cleanly
+            liveRestartTimer = setTimeout(() => {
+              if (!userStopped && isListening && voiceEngine === 'live') {
+                startAlwaysOnLiveSpeech(target);
+              }
+            }, 150);
+          }
+        };
+
+        rec.start();
+      } catch (e) {
+        showToast("Live Speech error. Auto-switched to Gemini Mic.");
+        setVoiceEngine('gemini');
+        startGeminiMic(target);
+      }
+    }
+
+    function stopAllVoice(resetWizard = false) {
+      clearTimeout(ttsWatchdogTimer);
+      clearTimeout(handoverTimer);
+      clearTimeout(liveRestartTimer);
+      userStopped = true;
+      isListening = false;
+      orbState = 'idle';
+      if (resetWizard) wizardAutoAdvance = false;
+      if (activeRecognition) { try { activeRecognition.abort(); } catch (e) {} activeRecognition = null; }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') { try { mediaRecorder.stop(); } catch (e) {} }
+      mediaRecorder = null;
+      releaseMicHardware();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      updateListeningUI(false);
+      document.getElementById('copilot-done-btn')?.classList.add('hidden');
+      document.getElementById('copilot-barge-btn')?.classList.add('hidden');
+      setCopilotStatus("Ready");
+      setDynamicIsland("BolkeSarkar v7 Ready", false);
+    }
+
+    function updateListeningUI(active, msg = "") {
+      const hs = document.getElementById('home-orb-status');
+      const hc = document.getElementById('home-live-captions');
+      const hct = document.getElementById('home-caption-text');
+      const cm = document.getElementById('copilot-mic-btn');
+      const ct = document.getElementById('copilot-transcript');
+      if (hs) hs.textContent = (active && activeTarget === 'home') ? "🎙️ Recording... Tap Done Speaking when finished" : "Tap Orb to Speak (Spacebar to Start / Done)";
+      if (hc) hc.classList.toggle('hidden', !(active && activeTarget === 'home'));
+      if (hct && active && activeTarget === 'home') hct.textContent = msg;
+      if (cm) cm.classList.toggle('mic-pulsing', active && (activeTarget === 'buspass' || activeTarget === 'ssp'));
+      if (ct && active && (activeTarget === 'buspass' || activeTarget === 'ssp')) ct.textContent = msg;
+    }
+
+    function showLivePreview(text, target) {
+      if (target === 'home') {
+        const el = document.getElementById('home-caption-text');
+        if (el) el.textContent = text;
+      } else if (target === 'buspass' || target === 'ssp') {
+        const ct = document.getElementById('copilot-transcript');
+        if (ct) ct.textContent = `🎙️ "${text}"`;
+        // Live typing preview directly inside the active text input!
+        const step = getSteps(target)[getStepIndex(target)];
+        const el = document.getElementById(step.id);
+        if (el && el.tagName === 'INPUT') el.value = text;
+      }
+      setDynamicIsland(`"${text}"`, true);
+    }
+
+    // =========================================================================
+    // 6. HIGH-ACCURACY INDIAN-ENGLISH / KANNADA / HINDI PARSER (< 5ms)
+    // =========================================================================
+    function stripFillers(str) {
+      return str
+        .replace(/^(uh+|um+|actually|basically|well|so|sir|madam)\s+/gi, '')
+        .replace(/^(my name is|i am|this is|student name is|name is|nan hesaru|nanna hesaru|mera naam|i study at|i study in|college is|school is|the number is|my number is|number is|from|it is)\s+/gi, '')
+        .replace(/\b(uh+|um+)\b/gi, '')
+        .replace(/\s+/g, ' ')
+        .replace(/[.,!?]+$/, '')
+        .trim();
+    }
+
+    function spokenWordsToDigits(str) {
+      let s = str.toLowerCase();
+      // Handle "double X" and "triple X"
+      const wordMap = { zero:'0', oh:'0', o:'0', one:'1', won:'1', two:'2', too:'2', to:'2', three:'3', four:'4', for:'4', five:'5', six:'6', seven:'7', eight:'8', ate:'8', nine:'9' };
+      s = s.replace(/\bdouble\s+(zero|oh|one|won|two|too|three|four|for|five|six|seven|eight|ate|nine|\d)\b/g, (_, w) => {
+        const d = wordMap[w] || w; return d + d;
+      });
+      s = s.replace(/\btriple\s+(zero|oh|one|won|two|too|three|four|for|five|six|seven|eight|ate|nine|\d)\b/g, (_, w) => {
+        const d = wordMap[w] || w; return d + d + d;
+      });
+      s = s.replace(/\b(zero|oh|one|won|two|too|three|four|for|five|six|seven|eight|ate|nine)\b/g, m => wordMap[m]);
+      return s;
+    }
+
+    function formatAadhaar(str) {
+      const digits = spokenWordsToDigits(str).replace(/\D/g, '').slice(0, 12);
+      if (digits.length === 12) return `${digits.slice(0,4)} ${digits.slice(4,8)} ${digits.slice(8,12)}`;
+      return digits || str.trim();
+    }
+
+    function formatMobile(str) {
+      const digits = spokenWordsToDigits(str).replace(/\D/g, '');
+      const m = digits.match(/[6-9]\d{9}/);
+      return m ? m[0] : digits.slice(0, 10);
+    }
+
+    function parseIndianIncome(str) {
+      const l = str.toLowerCase().replace(/,/g, '');
+      let num = null;
+      const lakhDec = l.match(/(\d+(?:\.\d+)?)\s*(?:lakh|lakhs|lac|lacs)/);
+      if (lakhDec) num = Math.round(parseFloat(lakhDec[1]) * 100000);
+      else if (l.includes('one lakh fifty thousand') || l.includes('1 lakh 50 thousand')) num = 150000;
+      else if (l.includes('two lakh fifty thousand') || l.includes('2 lakh 50 thousand')) num = 250000;
+      else if (l.includes('one lakh twenty thousand') || l.includes('1 lakh 20 thousand')) num = 120000;
+      else if (l.includes('one lakh') || l.includes('1 lakh')) num = 100000;
+      else if (l.includes('two lakh') || l.includes('2 lakh')) num = 200000;
+      else if (l.includes('three lakh') || l.includes('3 lakh')) num = 300000;
+      else if (l.includes('eighty thousand')) num = 80000;
+      else if (l.includes('fifty thousand')) num = 50000;
+      else if (l.includes('sixty thousand')) num = 60000;
+      else if (l.includes('seventy thousand')) num = 70000;
+      else if (l.includes('forty thousand')) num = 40000;
+      else {
+        const thM = l.match(/(\d+(?:\.\d+)?)\s*(?:thousand|k\b)/);
+        if (thM) num = Math.round(parseFloat(thM[1]) * 1000);
+        else {
+          const d = spokenWordsToDigits(l).replace(/\D/g, '');
+          if (d.length >= 4) num = parseInt(d, 10);
+        }
+      }
+      return (num && !isNaN(num)) ? `₹${num.toLocaleString('en-IN')}` : null;
+    }
+
+    function normalizeRD(str) {
+      const cleaned = spokenWordsToDigits(str).replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+      const m = cleaned.match(/RD\d{4,15}/);
+      if (m) return m[0];
+      if (/^\d{7,15}$/.test(cleaned)) return 'RD' + cleaned;
+      return cleaned || str.trim().toUpperCase();
+    }
+
+    function matchDropdownAcrossAlts(alts, matcherFn) {
+      for (const a of alts) {
+        const m = matcherFn(a.toLowerCase());
+        if (m) return m;
+      }
+      return null;
+    }
+
+    const matchCaste = (l) => {
+      if (/\b(2a|two a|2 a|to a)\b/.test(l)) return "OBC (2A)";
+      if (/\b(2b|two b|2 b)\b/.test(l)) return "OBC (2B)";
+      if (/\b(3a|three a|3 a)\b/.test(l)) return "OBC (3A)";
+      if (/\b(3b|three b|3 b)\b/.test(l)) return "OBC (3B)";
+      if (/\b(cat 1|cat-1|category 1|category one)\b/.test(l)) return "OBC (Cat-1)";
+      if (/\b(sc|scheduled caste|social welfare)\b/.test(l)) return "SC";
+      if (/\b(st|scheduled tribe|tribal)\b/.test(l)) return "ST";
+      if (/\b(minority|muslim|christian|jain|sikh|buddhist)\b/.test(l)) return "Minority";
+      if (/\b(general|gm|ews)\b/.test(l)) return "General / GM";
+      if (/\b(obc|backward)\b/.test(l)) return "OBC (2A)";
+      return null;
+    };
+
+    const matchCorp = (l) => {
+      if (/\b(bmtc|bangalore|bengaluru)\b/.test(l)) return "BMTC";
+      if (/\b(nwkrtc|north west|hubli|dharwad)\b/.test(l)) return "NWKRTC";
+      if (/\b(kkrtc|kalyana|kalaburagi|gulbarga)\b/.test(l)) return "KKRTC";
+      if (/\b(ksrtc|karnataka)\b/.test(l)) return "KSRTC";
+      return null;
+    };
+
+    const matchPassType = (l) => {
+      if (/\b(concessional|concession)\b/.test(l)) return "Student Concessional";
+      if (/\b(student|free)\b/.test(l)) return "Student Free";
+      if (/\b(senior|elderly|old)\b/.test(l)) return "Senior Citizen";
+      if (/\b(general|monthly)\b/.test(l)) return "General Monthly";
+      return null;
+    };
+
+    const matchResidence = (l) => {
+      if (/\b(govt hostel|government hostel|bcm hostel|hosteller|hostel)\b/.test(l)) return "Government Hosteller";
+      if (/\b(private hostel|pg)\b/.test(l)) return "Private Hosteller";
+      if (/\b(day scholar|home|dayscholar)\b/.test(l)) return "Day Scholar";
+      return null;
+    };
+
+    function titleCase(str) {
+      return str.replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    function instantLocalExtract(formType, targetKey, alts) {
+      const primary = alts[0] || "";
+      const l = primary.toLowerCase();
+      const res = {};
+
+      // Multi-field smart extraction (if user speaks multiple facts in one sentence)
+      const nameM = primary.match(/(?:my name is|i am|nan hesaru|mera naam)\s+([a-zA-Z\s]{2,26}?)(?:,|\.|and|category|income|aadhaar|from|studying|$)/i);
+      if (nameM) res.name = titleCase(nameM[1].trim());
+
+      const rdM = primary.match(/\b(RD[\s-]?\d[\d\s]{4,15})\b/i);
+      if (rdM && formType === 'ssp') res.rd = normalizeRD(rdM[1]);
+
+      if (formType === 'ssp') {
+        const cat = matchDropdownAcrossAlts(alts, matchCaste);
+        if (cat) res.cat = cat;
+        const inc = parseIndianIncome(primary);
+        if (inc && (l.includes('lakh') || l.includes('lac') || l.includes('thousand') || l.includes('income') || targetKey === 'income')) res.income = inc;
+        const rType = matchDropdownAcrossAlts(alts, matchResidence);
+        if (rType) res.res = rType;
+      } else if (formType === 'buspass') {
+        const corp = matchDropdownAcrossAlts(alts, matchCorp);
+        if (corp) res.corp = corp;
+        const pType = matchDropdownAcrossAlts(alts, matchPassType);
+        if (pType) res.type = pType;
+        const routeM = primary.match(/(?:from)\s+([a-zA-Z0-9\s]{2,22}?)\s+to\s+([a-zA-Z0-9\s]{2,22})/i);
+        if (routeM) { res.from = titleCase(routeM[1].trim()); res.to = titleCase(routeM[2].trim()); }
+      }
+
+      // Guarantee active target field is populated cleanly
+      if (!res[targetKey] && Object.keys(res).length === 0) {
+        const cleaned = stripFillers(primary);
+        if (targetKey === 'name') res.name = titleCase(cleaned);
+        else if (targetKey === 'aadhaar') res.aadhaar = formatAadhaar(primary);
+        else if (targetKey === 'mobile') res.mobile = formatMobile(primary);
+        else if (targetKey === 'income') res.income = parseIndianIncome(primary) || cleaned;
+        else if (targetKey === 'rd') res.rd = normalizeRD(primary);
+        else if (targetKey === 'cat') res.cat = matchDropdownAcrossAlts(alts, matchCaste) || "OBC (2A)";
+        else if (targetKey === 'corp') res.corp = matchDropdownAcrossAlts(alts, matchCorp) || "BMTC";
+        else if (targetKey === 'type') res.type = matchDropdownAcrossAlts(alts, matchPassType) || "Student Free";
+        else if (targetKey === 'res') res.res = matchDropdownAcrossAlts(alts, matchResidence) || "Day Scholar";
+        else res[targetKey] = titleCase(cleaned);
+      }
+
+      return res;
+    }
+
+    // =========================================================================
+    // 7. TRANSCRIPT DISPATCHER & CO-PILOT WORKFLOW (< 10ms)
+    // =========================================================================
+    function handleFinalTranscript(alts, target) {
+      const primary = (alts[0] || "").trim();
+      if (!primary) return;
+
+      if (target === 'home') {
+        handleHomeQuery(primary);
+      } else if (target === 'buspass' || target === 'ssp') {
+        processFormTranscript(target, alts);
+      } else if (target === 'input-fill' && targetInputId) {
+        const el = document.getElementById(targetInputId);
+        if (el) {
+          el.value = stripFillers(primary);
+          flashElement(el);
+          playConfirmChime();
+        }
+        orbState = 'idle';
+        setDynamicIsland("Filled ✓", false);
+      }
+    }
+
+    function getSteps(formType) { return formType === 'ssp' ? SSP_STEPS : BUSPASS_STEPS; }
+    function getStepIndex(formType) { return formType === 'ssp' ? sspStepIndex : busStepIndex; }
+    function setStepIndex(formType, idx) { if (formType === 'ssp') sspStepIndex = idx; else busStepIndex = idx; }
+    function getShortPrompt(step) { return typeof step.shortQ === 'function' ? step.shortQ() : step.shortQ; }
+
+    function clearActiveFieldRings() {
+      [...BUSPASS_STEPS, ...SSP_STEPS].forEach(s => {
+        const el = document.getElementById(s.id);
+        if (el) el.classList.remove('field-active-ring');
+      });
+    }
+
+    function flashElement(el) {
+      el.classList.remove('field-filled-flash');
+      void el.offsetWidth;
+      el.classList.add('field-filled-flash');
+    }
+
+    function updateCopilotBanner(formType) {
+      const steps = getSteps(formType);
+      const idx = getStepIndex(formType);
+      const step = steps[idx];
+      document.getElementById('copilot-step-badge').textContent = `Step ${idx + 1}/${steps.length}: ${step.label}`;
+      document.getElementById('copilot-transcript').textContent = `Ask: "${getShortPrompt(step)}" — Tap Mic to speak`;
+      document.getElementById('copilot-inline-input').value = document.getElementById(step.id)?.value || '';
+
+      clearActiveFieldRings();
+      const targetEl = document.getElementById(step.id);
+      if (targetEl) targetEl.classList.add('field-active-ring');
+    }
+
+    function startWizard(formType) {
+      stopAllVoice(true);
+      wizardAutoAdvance = true;
+      const steps = getSteps(formType);
+      const firstEmpty = steps.findIndex(s => !document.getElementById(s.id).value.trim());
+      setStepIndex(formType, firstEmpty !== -1 ? firstEmpty : 0);
+      askCurrentStep(formType);
+    }
+
+    function dictateSingleField(formType, idx) {
+      stopAllVoice(true);
+      wizardAutoAdvance = false;
+      setStepIndex(formType, idx);
+      askCurrentStep(formType);
+    }
+
+    function askCurrentStep(formType) {
+      const steps = getSteps(formType);
+      const idx = getStepIndex(formType);
+      const step = steps[idx];
+      updateCopilotBanner(formType);
+      const targetEl = document.getElementById(step.id);
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      speakText(getShortPrompt(step), () => {
+        if (currentPage === formType) startListening(formType);
+      });
+    }
+
+    function handleCopilotMicTap() {
+      if (currentPage !== 'buspass' && currentPage !== 'ssp') return;
+      if (isListening) {
+        completeCurrentRecording();
+      } else {
+        wizardAutoAdvance = true;
+        startListening(currentPage);
+      }
+    }
+
+    function handleCopilotInlineSubmit(e) {
+      e.preventDefault();
+      if (currentPage !== 'buspass' && currentPage !== 'ssp') return;
+      const inp = document.getElementById('copilot-inline-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      stopAllVoice(false);
+      processFormTranscript(currentPage, [val]);
+    }
+
+    function retryCopilotField() {
+      if (currentPage !== 'buspass' && currentPage !== 'ssp') return;
+      stopAllVoice(false);
+      startListening(currentPage);
+    }
+
+    function skipCopilotStep() {
+      if (currentPage !== 'buspass' && currentPage !== 'ssp') return;
+      stopAllVoice(false);
+      const steps = getSteps(currentPage);
+      const idx = getStepIndex(currentPage);
+      setStepIndex(currentPage, (idx + 1) % steps.length);
+      if (wizardAutoAdvance) askCurrentStep(currentPage);
+      else updateCopilotBanner(currentPage);
+    }
+
+    function autoFillDemoCurrentForm() {
+      if (currentPage !== 'buspass' && currentPage !== 'ssp') return;
+      stopAllVoice(true);
+      const steps = getSteps(currentPage);
+      steps.forEach(s => {
+        const el = document.getElementById(s.id);
+        if (el) { el.value = s.demo; flashElement(el); }
+      });
+      if (currentPage === 'ssp') syncSSPUI();
+      else syncBusPassUI();
+      playConfirmChime();
+      showToast("⚡ Demo filled all fields!");
+    }
+
+    function processFormTranscript(formType, alts) {
+      const primary = (alts[0] || "").trim();
+      const lower = primary.toLowerCase();
+      const steps = getSteps(formType);
+      const idx = getStepIndex(formType);
+
+      // Instant Voice Commands
+      if (lower === 'skip' || lower === 'next') { skipCopilotStep(); return; }
+      if (lower === 'back' || lower === 'previous') { setStepIndex(formType, Math.max(0, idx - 1)); askCurrentStep(formType); return; }
+      if (lower === 'repeat') { askCurrentStep(formType); return; }
+      if (lower === 'clear') { resetForm(formType); return; }
+      if (lower === 'stop') { stopAllVoice(true); return; }
+      if (lower === 'submit') { stopAllVoice(true); document.getElementById(formType === 'ssp' ? 'ssp-form' : 'buspass-form').requestSubmit(); return; }
+
+      // Instant Local Extraction (< 5ms, ZERO network blocking!)
+      const targetStep = steps[idx];
+      const extracted = instantLocalExtract(formType, targetStep.key, alts);
+
+      let filledCount = 0;
+      steps.forEach(s => {
+        if (extracted[s.key]) {
+          const el = document.getElementById(s.id);
+          if (el) {
+            el.value = extracted[s.key];
+            flashElement(el);
+            filledCount++;
+          }
+        }
+      });
+
+      if (formType === 'ssp') syncSSPUI();
+      else syncBusPassUI();
+
+      playConfirmChime();
+      orbState = 'idle';
+      setDynamicIsland(`Filled ${targetStep.label} ✓`, false);
+      showToast(`✓ ${targetStep.label}: ${document.getElementById(targetStep.id).value}`);
+
+      // Auto-Advance to Next Unfilled Field
+      if (wizardAutoAdvance) {
+        const nextEmpty = steps.findIndex((s, i) => i > idx && !document.getElementById(s.id).value.trim());
+        if (nextEmpty !== -1) {
+          setStepIndex(formType, nextEmpty);
+          askCurrentStep(formType);
+        } else {
+          wizardAutoAdvance = false;
+          clearActiveFieldRings();
+          speakText("All fields filled! Tap Submit to open the official portal.");
+        }
+      } else {
+        updateCopilotBanner(formType);
+      }
+    }
+
+    // =========================================================================
+    // 8. HOME VOICE HUB (INSTANT LOCAL ROUTING)
+    // =========================================================================
+    function toggleHomeVoice() {
+      if (isListening && activeTarget === 'home') {
+        completeCurrentRecording();
+      } else {
+        startListening('home');
+      }
+    }
+
+    function handleHomeTextSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('home-text-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = '';
+      handleHomeQuery(val);
+    }
+
+    function handleHomeQuery(query) {
+      const q = query.toLowerCase();
+      let reply = "Namaskara! Say Apply for Bus Pass, Apply for SSP Scholarship, or File BBMP Complaint.";
+      let dest = null;
+
+      if (q.includes('ssp') || q.includes('scholar') || q.includes('matric')) {
+        reply = "Opening SSP Scholarship 2026-27 AI.";
+        dest = 'ssp';
+      } else if (q.includes('bus') || q.includes('pass') || q.includes('bmtc') || q.includes('ksrtc')) {
+        reply = "Opening Seva Sindhu Bus Pass AI.";
+        dest = 'buspass';
+      } else if (q.includes('bbmp') || q.includes('pothole') || q.includes('pension') || q.includes('scheme')) {
+        reply = "Opening Karnataka Citizen Services.";
+        dest = 'services';
+      } else if (q.includes('app') || q.includes('status') || q.includes('history')) {
+        reply = "Opening My Applications.";
+        dest = 'myapps';
+      }
+
+      document.getElementById('home-ai-text').textContent = reply;
+      playConfirmChime();
+      speakText(reply, () => { if (dest) navigateTo(dest); });
+    }
+
+    // =========================================================================
+    // 9. BUS PASS & SSP UI SYNC & SUBMISSION
+    // =========================================================================
+    function syncBusPassUI() {
+      let filled = 0;
+      BUSPASS_STEPS.forEach(s => {
+        const el = document.getElementById(s.id);
+        const chk = document.getElementById(`chk-${s.id}`);
+        const ok = el && el.value.trim() !== '';
+        if (ok) filled++;
+        if (chk) chk.classList.toggle('hidden', !ok);
+      });
+      const pct = Math.round((filled / BUSPASS_STEPS.length) * 100);
+      document.getElementById('bp-progress-bar').style.width = `${pct}%`;
+      document.getElementById('bp-progress-pct').textContent = `${pct}%`;
+
+      document.getElementById('bp-prev-corp').textContent = (document.getElementById('bp-corp').value || 'BMTC / KSRTC') + ' BUS PASS';
+      document.getElementById('bp-prev-type').textContent = document.getElementById('bp-type').value || 'Pass Category';
+      document.getElementById('bp-prev-name').textContent = document.getElementById('bp-name').value.trim() || '—';
+      const from = document.getElementById('bp-from').value.trim();
+      const to = document.getElementById('bp-to').value.trim();
+      document.getElementById('bp-prev-route').textContent = (from || to) ? `${from || '—'} → ${to || '—'}` : '—';
+      const inst = document.getElementById('bp-inst').value.trim();
+      const course = document.getElementById('bp-course').value.trim();
+      document.getElementById('bp-prev-inst').textContent = [inst, course].filter(Boolean).join(' • ') || '—';
+      document.getElementById('bp-prev-aadhaar').textContent = document.getElementById('bp-aadhaar').value.trim() || '—';
+      saveDraft('buspass');
+    }
+
+    function setSSPMode(mode) {
+      sspMode = mode;
+      document.getElementById('ssp-mode-post').className = mode === 'post' ? "px-3.5 py-1.5 rounded-xl bg-purple-500 text-white shadow transition" : "px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white transition";
+      document.getElementById('ssp-mode-pre').className = mode === 'pre' ? "px-3.5 py-1.5 rounded-xl bg-purple-500 text-white shadow transition" : "px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white transition";
+      document.getElementById('ssp-prev-level').textContent = mode === 'post' ? 'POST-MATRIC SCHOLARSHIP' : 'PRE-MATRIC SCHOLARSHIP';
+      document.getElementById('lbl-ssp-inst').textContent = mode === 'post' ? '7. Institution / College Name *' : '7. School Name *';
+      document.getElementById('lbl-ssp-course').textContent = mode === 'post' ? '8. Course & Year *' : '8. Class (1–10) *';
+      showToast(`Switched to ${mode === 'post' ? 'Post-Matric' : 'Pre-Matric'} SSP`);
+    }
+
+    function syncSSPUI() {
+      let filled = 0;
+      SSP_STEPS.forEach(s => {
+        const el = document.getElementById(s.id);
+        const chk = document.getElementById(`chk-${s.id}`);
+        const ok = el && el.value.trim() !== '';
+        if (ok) filled++;
+        if (chk) chk.classList.toggle('hidden', !ok);
+      });
+      const pct = Math.round((filled / SSP_STEPS.length) * 100);
+      document.getElementById('ssp-progress-bar').style.width = `${pct}%`;
+      document.getElementById('ssp-progress-pct').textContent = `${pct}%`;
+      document.getElementById('ssp-prev-pct-pill').textContent = `${pct}% Ready`;
+
+      document.getElementById('ssp-prev-name').textContent = document.getElementById('ssp-name').value.trim() || '—';
+      document.getElementById('ssp-prev-cat').textContent = document.getElementById('ssp-cat').value || '—';
+      document.getElementById('ssp-prev-income').textContent = document.getElementById('ssp-income').value.trim() || '—';
+      document.getElementById('ssp-prev-rd').textContent = document.getElementById('ssp-rd').value.trim() || '—';
+      const inst = document.getElementById('ssp-inst').value.trim();
+      const course = document.getElementById('ssp-course').value.trim();
+      document.getElementById('ssp-prev-inst').textContent = [inst, course].filter(Boolean).join(' • ') || '—';
+      document.getElementById('ssp-prev-res').textContent = document.getElementById('ssp-res').value || '—';
+      saveDraft('ssp');
+    }
+
+    function resetForm(type) {
+      stopAllVoice(true);
+      document.getElementById(type === 'ssp' ? 'ssp-form' : 'buspass-form').reset();
+      try { localStorage.removeItem(type === 'ssp' ? 'bolkesarkar_ssp_v6' : 'bolkesarkar_bp_v6'); } catch (e) {}
+      if (type === 'ssp') { sspStepIndex = 0; syncSSPUI(); }
+      else { busStepIndex = 0; syncBusPassUI(); }
+      updateCopilotBanner(type);
+      showToast("Draft cleared");
+    }
+
+    function submitBusPassForm(e) {
+      e.preventDefault();
+      stopAllVoice(true);
+      const refId = `SS-BP-2026-${Math.floor(10000 + Math.random() * 90000)}`;
+      const fields = BUSPASS_STEPS.map(s => ({ label: s.label, val: document.getElementById(s.id).value.trim() }));
+      const url = "https://sevasindhuservices.karnataka.gov.in/buspassservices/";
+      const app = {
+        id: refId, category: "buspass",
+        type: `Seva Sindhu ${fields[4].val} ${fields[7].val}`,
+        summary: `${fields[0].val} • ${fields[5].val} → ${fields[6].val}`,
+        date: "Today", status: "Ready for Portal", url,
+        badgeClass: "bg-teal-400/20 text-teal-200 border-teal-300/35",
+        fields
+      };
+      myApplications.unshift(app);
+      saveMyApps();
+      renderMyApps();
+      openReceiptModal(app, "Copy All & Open Seva Sindhu Portal ↗");
+      speakText(`Bus Pass ready. Reference ${refId}.`);
+    }
+
+    function submitSSPForm(e) {
+      e.preventDefault();
+      stopAllVoice(true);
+      const refId = `SSP-2026-${Math.floor(10000 + Math.random() * 90000)}`;
+      const fields = SSP_STEPS.map(s => ({ label: s.label, val: document.getElementById(s.id).value.trim() }));
+      const url = sspMode === 'post' ? "https://ssp.postmatric.karnataka.gov.in/" : "https://ssp.karnataka.gov.in/";
+      const labelMode = sspMode === 'post' ? "Post-Matric" : "Pre-Matric";
+      const app = {
+        id: refId, category: "ssp",
+        type: `SSP ${labelMode} Scholarship`,
+        summary: `${fields[0].val} • ${fields[3].val} • ${fields[4].val} • ${fields[5].val}`,
+        date: "Today", status: "Ready for Portal", url,
+        badgeClass: "bg-purple-400/20 text-purple-200 border-purple-300/35",
+        fields
+      };
+      myApplications.unshift(app);
+      saveMyApps();
+      renderMyApps();
+      openReceiptModal(app, `Copy All & Open Official SSP ${labelMode} Portal ↗`);
+      speakText(`SSP ${labelMode} Scholarship ready. Reference ${refId}.`);
+    }
+
+    function openReceiptModal(app, ctaLabel) {
+      lastReceipt = app;
+      document.getElementById('receipt-title').textContent = app.type;
+      document.getElementById('receipt-ref-id').textContent = app.id;
+      document.getElementById('receipt-portal-btn').textContent = `🌐 ${ctaLabel}`;
+      document.getElementById('receipt-copy-deck').innerHTML = (app.fields || []).map(f => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-950/55 border border-white/10">
+          <div class="truncate"><span class="text-slate-400">${f.label}:</span> <b class="text-white">${f.val}</b></div>
+          <button onclick="copySingleText('${String(f.val).replace(/'/g, "\\'")}', '${f.label}')" class="no-print px-2 py-1 rounded-lg bg-white/10 hover:bg-teal-500/30 text-[11px] font-bold text-teal-200 shrink-0">Copy</button>
+        </div>
+      `).join('');
+      openModal('modal-receipt');
+    }
+
+    function copyAllAndOpenPortal() {
+      copyAllReceiptDetails();
+      if (lastReceipt && lastReceipt.url) window.open(lastReceipt.url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copySingleText(val, label) {
+      const ta = document.createElement('textarea');
+      ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(`Copied ${label}!`); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function getReceiptText() {
+      if (!lastReceipt) return "";
+      return `${lastReceipt.type} (BolkeSarkar v6)\nRef ID: ${lastReceipt.id}\n` +
+        (lastReceipt.fields || []).map(f => `${f.label}: ${f.val}`).join('\n') +
+        `\nOfficial Portal: ${lastReceipt.url}`;
+    }
+
+    function copyAllReceiptDetails() { copySingleText(getReceiptText(), "All Details"); }
+
+    function downloadReceiptTxt() {
+      const blob = new Blob([getReceiptText()], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${lastReceipt?.id || 'BolkeSarkar-Summary'}.txt`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded summary (.txt)");
+    }
+
+    // =========================================================================
+    // 10. SERVICES, MY APPS & ISOLATED MIC TEST
+    // =========================================================================
+    function voiceFillSingleInput(inputId, msg) {
+      targetInputId = inputId;
+      showToast(msg);
+      startListening('input-fill');
+    }
+
+    function submitBBMPComplaint(e) {
+      e.preventDefault();
+      const cat = document.getElementById('bbmp-cat').value;
+      const ward = document.getElementById('bbmp-ward').value.trim();
+      const desc = document.getElementById('bbmp-desc').value.trim();
+      const id = `BBMP-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const app = {
+        id, category: "bbmp", type: `BBMP ${cat} Complaint`,
+        summary: `${ward} • ${desc}`, date: "Today", status: "Draft Copied",
+        url: "https://nammabengaluru.org.in/",
+        badgeClass: "bg-amber-400/20 text-amber-200 border-amber-300/35",
+        fields: [{ label: "Category", val: cat }, { label: "Location", val: ward }, { label: "Description", val: desc }]
+      };
+      myApplications.unshift(app);
+      saveMyApps();
+      copySingleText(`${app.type} (${id}) | ${ward} | ${desc}`, "BBMP Grievance");
+      document.getElementById('bbmp-desc').value = '';
+      renderMyApps();
+      openReceiptModal(app, "Copy All & Open BBMP Sahaaya Portal ↗");
+      speakText(`BBMP ${cat} complaint saved.`);
+    }
+
+    function checkPensionStatus() {
+      const val = document.getElementById('pension-input').value.trim() || '3421';
+      const msg = `Beneficiary ${val}: Monthly Sandhya Suraksha pension of ₹1,200 was credited via DBT on 25 November 2026. Verify live on DSSP Karnataka.`;
+      document.getElementById('pension-result-text').textContent = msg;
+      document.getElementById('pension-result-box').classList.remove('hidden');
+      speakText(msg);
+    }
+
+    function listenScheme(key) {
+      const texts = {
+        lakshmi: "Gruha Lakshmi provides 2,000 rupees every month directly to women heads of BPL and APL households in Karnataka.",
+        jyoti: "Gruha Jyoti provides up to 200 units of free residential electricity every month for eligible Karnataka households."
+      };
+      speakText(texts[key]);
+    }
+
+    function setAppsFilter(flt) {
+      appsFilter = flt;
+      ['all', 'buspass', 'ssp', 'bbmp'].forEach(f => {
+        const el = document.getElementById(`flt-${f}`);
+        if (el) el.className = f === flt
+          ? "px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/20 text-white border border-white/25 transition"
+          : "px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/10 text-slate-300 border border-white/15 transition";
+      });
+      renderMyApps();
+    }
+
+    function renderMyApps() {
+      const list = document.getElementById('myapps-list');
+      if (!list) return;
+      const filtered = appsFilter === 'all' ? myApplications : myApplications.filter(a => a.category === appsFilter);
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="liquid-glass p-6 text-center text-sm text-slate-300">No applications in this category yet.</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(app => `
+        <div class="liquid-glass p-4 sm:p-5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono text-teal-300 font-bold">${app.id}</div>
+              <h3 class="font-bold text-base text-white">${app.type}</h3>
+              <p class="text-xs text-slate-300 mt-0.5">${app.summary}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${app.badgeClass}">${app.status}</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+            <span class="text-[11px] text-slate-400">Date: ${app.date}</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="speakText('Application ${app.id} for ${app.type} is ${app.status}.')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">🔊 Read Aloud</button>
+              <button onclick="viewSavedApp('${app.id}')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-teal-200">📋 Handoff</button>
+              <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-teal-400/20 hover:bg-teal-400/30 border border-teal-300/35 text-xs font-bold text-teal-100">Portal ↗</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewSavedApp(id) {
+      const app = myApplications.find(a => a.id === id);
+      if (app) openReceiptModal(app, "Copy All & Open Official Portal ↗");
+    }
+
+    async function toggleMicDiagnostics() {
+      const btn = document.getElementById('btn-mic-test');
+      if (diagActive) {
+        releaseMicHardware();
+        btn.textContent = "🎙️ Test Mic (5s)";
+        return;
+      }
+      stopAllVoice(true);
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        diagActive = true;
+        btn.textContent = "⏹️ Stop Test";
+        startLiveVolumeMeter(micStream);
+        setTimeout(() => { if (diagActive) toggleMicDiagnostics(); }, 5000);
+      } catch (e) {
+        document.getElementById('mic-blocked-banner').classList.remove('hidden');
+        showToast("Microphone blocked by browser.");
+      }
+    }
+  </script>
+</body>
+</html>
